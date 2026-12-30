@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PerfadomOfficine : quel Perfadom facturer ?</title>
+<style>
+:root{--fond:#e6ecf0;--papier:#fff;--encre:#14314a;--doux:#546b7e;--trait:#c3d0d9;--action:#0a6286;--sur-action:#fff;--goutte:#d3e8f2;--fluo:#ffe659;--sur-fluo:#14314a;--alerte:#8f3d00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--fond:#0e2030;--papier:#172e42;--encre:#e8f0f5;--doux:#a5b9c8;--trait:#38536a;--action:#7cc6e4;--sur-action:#0e2030;--goutte:#24516b;--fluo:#ffe659;--alerte:#ffb987;color-scheme:dark}}
+*{box-sizing:border-box}
+html{background:var(--fond);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--encre);font:16px/1.45 "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.page{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:22px;line-height:1.2;margin:0 0 14px;font-weight:700}
+h2{font-size:20px;line-height:1.25;margin:0 0 12px;font-weight:700}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+.onglets{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--trait);margin-bottom:16px}
+.onglets button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 6px;min-height:48px;font-weight:600;color:var(--doux)}
+.onglets [aria-selected=true]{color:var(--encre);border-color:var(--action)}
+.barre{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 0;margin-bottom:12px;background:var(--fond)}
+.barre button{min-height:48px;padding:8px 20px;border-radius:4px;font-weight:700}
+#nouvelle{background:var(--action);border:2px solid var(--action);color:var(--sur-action)}
+#annuler{background:none;border:2px solid var(--action);color:var(--action)}
+.vue{display:grid;gap:20px}
+.saisie{background:var(--papier);border-radius:6px;padding:18px 16px;display:grid;gap:20px;align-content:start}
+.champ{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.champ>label,.champ>legend{font-weight:600;padding:0}
+.champ>legend{margin-bottom:8px}
+input[type=date],input[type=number],select{width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--trait);border-radius:4px;background:var(--papier)}
+.choix{display:flex;gap:8px;flex-wrap:wrap}
+.choix label{flex:1 1 0;position:relative;min-width:58px}
+.choix input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choix span{display:grid;place-items:center;min-height:48px;padding:6px 10px;border:1.5px solid var(--trait);border-radius:4px;font-weight:600;text-align:center}
+.choix input:checked+span{background:var(--action);border-color:var(--action);color:var(--sur-action)}
+.choix input:focus-visible+span{outline:3px solid var(--action);outline-offset:2px}
+.duree{display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.duree input{text-align:center;font-size:20px;font-weight:700}
+.duree button,.secondaire{min-height:48px;border:1.5px solid var(--trait);border-radius:4px;background:none;font-weight:600}
+.duree button{font-size:22px}
+.semaine label{min-width:36px}.semaine{gap:5px}.semaine span{padding:4px 0}
+.case{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:center;min-height:48px;padding:5px 0}
+.case input{width:22px;height:22px;margin:0;accent-color:var(--action)}
+.attente{border:2px dashed var(--trait);border-radius:6px;padding:28px 20px;color:var(--doux);text-align:center}
+.total{list-style:none;margin:0 0 12px;padding:0}
+.total li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--trait)}
+.qte{font-size:24px;font-weight:700;min-width:58px}
+.fluo{background:var(--fluo);color:var(--sur-fluo);font-weight:700;padding:1px 7px;border-radius:2px;white-space:nowrap}
+.libelle{display:block;font-size:14px;color:var(--doux);margin-top:3px}
+.code{min-height:48px;border:1.5px solid var(--trait);border-radius:4px;background:var(--papier);padding:4px 10px;font-weight:600;line-height:1.2}
+.code small{display:block;font-weight:400;font-size:12px;color:var(--doux)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+.secondaire{padding:8px 16px;background:var(--papier)}
+.lecture{background:var(--papier);border-radius:6px;padding:14px 12px 4px;margin-bottom:12px;break-inside:avoid}
+.lecture h3,.sens{font-size:16px;line-height:1.3;margin:0;font-weight:700}
+.lecture .total{margin-bottom:8px}
+.lecture .total li:last-child{border-bottom:0}
+.source{font-size:14px;color:var(--doux);margin-top:3px}.source a{color:var(--action)}
+.sens{flex-basis:100%;font-size:14px}
+.info{font-size:15px;margin-bottom:12px}
+.info.attention{color:var(--alerte)}
+.aide{font-size:14px;color:var(--doux);margin-bottom:12px}
+.lien{background:none;border:0;padding:6px 0;min-height:44px;color:var(--action);text-decoration:underline;font-weight:600;text-align:left}
+.periode{background:var(--papier);border-radius:6px;padding:14px 12px;margin-bottom:10px;break-inside:avoid}
+.pause{padding:4px 12px 14px}
+.entete{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px;font-weight:600}
+.entete span{color:var(--doux);font-weight:400}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.jour{border:1.5px solid var(--trait);background:none;border-radius:4px 4px 14px 14px;min-height:66px;padding:4px 0 6px;display:grid;justify-items:center;align-content:space-between;line-height:1.15}
+.jour small{font-size:12px;color:var(--doux)}
+.jour b{font-size:20px}
+.jour.plein{background:var(--goutte);border-color:var(--goutte)}.jour.plein small{color:var(--encre)}
+.jour:not(.plein) b{color:var(--doux);font-weight:400}
+.verdict{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.verdict .date{flex-basis:100%;font-size:14px;color:var(--doux)}
+.verdict .date b{color:var(--encre)}
+.dates{display:grid;gap:10px}
+.entretien{background:var(--papier);border-radius:6px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px 10px}
+.entretien p{grid-column:1/-1;font-size:15px}
+.entretien p.non,.entretien p.verifier{color:var(--alerte)}
+details{margin-top:28px;border-top:1px solid var(--trait);padding-top:8px;font-size:15px}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--action)}
+details li{margin-bottom:8px}details ul{padding-left:20px}details a{color:var(--action)}
+.fiche{display:none}
+footer{margin-top:20px;font-size:14px;color:var(--doux);max-width:70ch}
+@media (min-width:860px){.page{padding-top:28px}.vue{grid-template-columns:360px 1fr;gap:32px;align-items:start}.saisie{position:sticky;top:76px}.onglets{max-width:520px}.jour{min-height:60px}}
+@media print{:root{--fond:#fff;--papier:#fff;--encre:#000;--doux:#333;--trait:#999;--goutte:#e5e5e5;--fluo:#fff;--sur-fluo:#000;--alerte:#000}.saisie,.onglets,.barre,.actions,.aide,.lien,details,.code small{display:none!important}.lecture{border:1px solid #999}.source a{color:#000;text-decoration:none}.vue{display:block}.vue[hidden]{display:none!important}.page{padding:0;max-width:none}.periode{border:1px solid #999}.fiche{display:block;margin-bottom:16px}.jour{min-height:48px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Quel Perfadom facturer ?</h1>
+<div class="onglets" role="tablist" aria-label="Type de facturation">
+  <button role="tab" id="t-gravite" aria-controls="v-gravite" aria-selected="true">Perfusion par gravité</button>
+  <button role="tab" id="t-entretien" aria-controls="v-entretien" aria-selected="false" tabindex="-1">Entretien de voie centrale</button>
+</div>
+
+<div class="barre"><button type="button" id="nouvelle"><span aria-hidden="true">↺ </span>Nouvelle ordonnance</button><span id="efface" role="status"></span><button type="button" id="annuler" hidden>Annuler</button></div>
+
+<main>
+<div class="vue" id="v-gravite" role="tabpanel" aria-labelledby="t-gravite">
+  <form class="saisie" id="ordonnance" onsubmit="return false">
+    <div class="champ"><label for="debut">Date de la première perfusion</label><input type="date" id="debut"></div>
+    <fieldset class="champ"><legend>Perfusions par jour</legend><div class="choix">
+      <label><input type="radio" name="parJour" value="1" checked><span>1</span></label>
+      <label><input type="radio" name="parJour" value="2"><span>2</span></label>
+      <label><input type="radio" name="parJour" value="3"><span>3</span></label></div></fieldset>
+    <div class="champ"><label for="duree">Durée du traitement, en jours</label>
+      <div class="duree"><button type="button" id="moins" aria-label="Un jour de moins">−</button><input type="number" inputmode="numeric" id="duree" min="1" max="365" value="7"><button type="button" id="plus" aria-label="Un jour de plus">+</button></div></div>
+    <fieldset class="champ"><legend>Rythme</legend><div class="choix">
+      <label><input type="radio" name="rythme" value="tous" checked><span>Tous les jours</span></label>
+      <label><input type="radio" name="rythme" value="certains"><span>Certains jours</span></label></div>
+      <div class="choix semaine" id="joursSemaine" hidden></div></fieldset>
+    <div class="champ"><label for="voie">Voie</label><select id="voie">
+      <option value="">Périphérique ou sous-cutanée</option><option value="22">PICC line</option><option value="21">Chambre implantable ou autre voie centrale</option></select></div>
+    <fieldset class="champ"><legend>Vous déplacez-vous au domicile pour l'installation ?</legend><div class="choix">
+      <label><input type="radio" name="deplacement" value="oui"><span>Oui</span></label>
+      <label><input type="radio" name="deplacement" value="non"><span>Non, au comptoir</span></label></div></fieldset>
+    <div>
+      <label class="case"><input type="checkbox" id="cureRecente"><span>Une cure par gravité s'est terminée il y a moins de 6 semaines</span></label>
+      <label class="case"><input type="checkbox" id="autreMode"><span>Une pompe, un diffuseur ou une nutrition parentérale est en cours</span></label></div>
+  </form>
+  <section id="resultat" aria-label="Forfaits à facturer"></section>
+</div>
+
+<div class="vue" id="v-entretien" role="tabpanel" aria-labelledby="t-entretien" hidden>
+  <form class="saisie" onsubmit="return false">
+    <fieldset class="champ"><legend>Type de voie</legend><div class="choix">
+      <label><input type="radio" name="typeVoie" value="22" checked><span>PICC line</span></label>
+      <label><input type="radio" name="typeVoie" value="21"><span>Chambre implantable ou autre</span></label></div></fieldset>
+    <div class="champ"><label for="derniere">Dernière utilisation de la voie</label><input type="date" id="derniere"></div>
+  </form>
+  <section id="entretiens" aria-label="Entretiens à facturer"></section>
+</div>
+</main>
+
+<details><summary>Règles appliquées et sources</summary>
+<ul>
+<li>Facturation par périodes de 7 jours, à terme échu, à partir de la première perfusion. Une pause de 7 jours ou plus n'est pas facturée et la période repart le jour de la reprise. <a href="https://www.omedit-normandie.fr/media-files/23904/support_nomenclature_perfusions_a_domicile_v3.pdf" target="_blank" rel="noopener">Fiche de l'Assurance maladie, août 2019, p. 2</a></li>
+<li>Perfadom 6 : seulement si vous vous déplacez au domicile. Au comptoir, seuls les consommables sont facturables. Même fiche, p. 8.</li>
+<li>Perfadom 6 : 6 semaines entre deux cures, et aucun autre mode de perfusion en cours. <a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" target="_blank" rel="noopener">Circulaire CNAM CIR-3/2022</a></li>
+<li>Consommables, par période de 7 jours : 7 perfusions, Perfadom 18 ; 14, Perfadom 19 ; 15 à 19, Perfadom 19 complété par des Perfadom 17 ; 20 ou 21, Perfadom 20 ; de 1 à 6, un Perfadom 17 par perfusion.</li>
+<li>De 8 à 13 perfusions, les sources divergent et l'outil affiche les deux réponses. Lecture Assurance maladie : pas plus de 6 Perfadom 17 sur 7 jours (<a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" target="_blank" rel="noopener">circulaire CNAM CIR-3/2022</a>, p. 13 et 15) et moins de 7 perfusions par semaine (<a href="http://www.omedit-hdf.arshdf.fr/wp-content/uploads/2019/12/e-lpp_mai_2019_perfusion.pdf" target="_blank" rel="noopener">LPP, II.3, extrait de mai 2019</a>). La combinaison d'un Perfadom 18 et de Perfadom 17 en est déduite : les textes n'en donnent pas d'exemple chiffré.</li>
+<li>Lecture OMéDIT : l'outil étend le <a href="https://www.omedit-idf.fr/wp-content/uploads/La-perfusion-a-domicile-et-sa-facturation-Perfadom-nov-25.pdf" target="_blank" rel="noopener">cas pratique de l'OMéDIT Île-de-France</a>, novembre 2025, p. 12 (12 perfusions sur 6 jours, 12 Perfadom 17).</li>
+<li>Entretien : voie non utilisée depuis 7 jours, puis un entretien et 3 renouvellements au maximum dans les 28 jours suivant le débranchement, espacés d'au moins 7 jours. <a href="http://www.omedit-hdf.arshdf.fr/wp-content/uploads/2019/12/e-lpp_mai_2019_perfusion.pdf" target="_blank" rel="noopener">LPP, II.3.3, extrait de mai 2019</a></li>
+<li>Le glucose 5 % prescrit seul n'ouvre droit à aucun forfait. Circulaire CNAM CIR-3/2022.</li>
+</ul></details>
+<footer>Aide à la facturation, sans valeur opposable. Elle ne couvre ni les pompes, ni les diffuseurs, ni la nutrition parentérale. Règles à jour au <span id="maj"></span>. Aucune donnée n'est enregistrée.</footer>
+</div>
+<script>
+"use strict";
+// ═══ MOTEUR PERFADOM : gravité et entretien intercure ═══
+// Logique pure : aucun affichage, aucun tarif, aucune donnée patient.
+// Sources :
+//  [OMéDIT] OMéDIT Île-de-France, « La perfusion à domicile et sa facturation Perfadom », cas pratique p. 12
+//  [AM]     Assurance maladie, fiche PS07-16/213 « LPP : nomenclature des perfusions à domicile »
+//  [CIR]    Circulaire CNAM CIR-3/2022
+//  [LPP]    Conditions générales de la LPP, perfusion à domicile (II.3), extrait de mai 2019 diffusé par l'OMéDIT Hauts-de-France
+const REGLES_A_JOUR_AU = "29/12/2026";
+
+const FORFAITS = {
+  6:  { nom: "Perfadom 6",  code: "1172619", label: "Installation et suivi" },
+  17: { nom: "Perfadom 17", code: "1185160", label: "Consommables, à la perfusion" },
+  18: { nom: "Perfadom 18", code: "1121326", label: "Consommables, semaine à 1 par jour" },
+  19: { nom: "Perfadom 19", code: "1143279", label: "Consommables, semaine à 2 par jour" },
+  20: { nom: "Perfadom 20", code: "1153616", label: "Consommables, semaine à plus de 2 par jour" },
+  21: { nom: "Perfadom 21", code: "1103392", label: "Entretien, voie centrale hors PICC line" },
+  22: { nom: "Perfadom 22", code: "1170419", label: "Entretien, PICC line" },
+};
+
+const PERIODE = 7;             // facturation par 7 jours, à terme échu [AM p. 2]
+const MAX_PERF_JOUR = 3;       // gravité seule [AM p. 5]
+const PAUSE = 7;               // 7 jours ou plus entre deux perfusions : nouvelle période [AM p. 2]
+const DELAI_NOUVELLE_CURE = 42; // 6 semaines avant un nouveau Perfadom 6 [CIR]
+
+// Perfusions sur 7 jours → [forfait hebdomadaire, nombre de Perfadom 17]. Lecture OMéDIT.
+// De 8 à 13 : à la perfusion, par extension du cas pratique OMéDIT (12 perfusions = 12 × Perfadom 17).
+// À partir de 15 : Perfadom 19 complété, ou Perfadom 20 quand il coûte moins cher [CIR, moindre coût].
+const TABLE_GRAVITE = {
+  1: [null, 1], 2: [null, 2], 3: [null, 3], 4: [null, 4], 5: [null, 5], 6: [null, 6],
+  7: [18, 0],
+  8: [null, 8], 9: [null, 9], 10: [null, 10], 11: [null, 11], 12: [null, 12], 13: [null, 13],
+  14: [19, 0], 15: [19, 1], 16: [19, 2], 17: [19, 3], 18: [19, 4], 19: [19, 5],
+  20: [20, 0], 21: [20, 0],
+};
+
+// Lecture Assurance maladie : pas plus de 6 Perfadom 17 sur 7 jours [AM p. 5, CIR p. 13 et 15], moins de 7 perfusions par semaine [LPP II.3 a-1].
+// De 8 à 13 : Perfadom 18 complété par des Perfadom 17. Combinaison déduite de ces règles et du moindre coût [CIR p. 7],
+// sans exemple chiffré dans les textes : À FAIRE CONFIRMER PAR LA CPAM avant publication.
+// Appliquée même si le total reste sous 15 perfusions sur 28 jours (choix validé le 30/12/2026).
+const TABLE_GRAVITE_AM = {
+  ...TABLE_GRAVITE,
+  8: [18, 1], 9: [18, 2], 10: [18, 3], 11: [18, 4], 12: [18, 5], 13: [18, 6],
+};
+const TABLES = { am: TABLE_GRAVITE_AM, omedit: TABLE_GRAVITE };
+
+// lecture : "am" (Assurance maladie, le payeur) ou "omedit".
+function combinaison(n, lecture = "am") {
+  if (!Number.isInteger(n) || n < 0 || n > PERIODE * MAX_PERF_JOUR) throw new RangeError(`Nombre de perfusions impossible sur 7 jours : ${n}`);
+  if (n === 0) return [];
+  const [hebdo, p17] = TABLES[lecture][n];
+  return [...(hebdo ? [{ id: hebdo, qty: 1 }] : []), ...(p17 ? [{ id: 17, qty: p17 }] : [])];
+}
+
+// jours : nombre de perfusions pour chaque jour du calendrier, à partir du jour 0.
+// Renvoie les périodes de 7 jours, recalées sur la date de reprise après une pause.
+// forfaits et totaux sont donnés pour chaque lecture : { am, omedit }. divergence : vrai si les deux diffèrent.
+function calculerCure({ jours, deplacement = false, cureRecente = false, autreMode = false }) {
+  if (jours.some(n => !Number.isInteger(n) || n < 0 || n > MAX_PERF_JOUR)) throw new RangeError("De 0 à 3 perfusions par jour en gravité.");
+  const actifs = jours.flatMap((n, i) => n ? [i] : []);
+  const periodes = [], totaux = { am: {}, omedit: {} }, motifsSansP6 = [];
+  if (!deplacement) motifsSansP6.push("vous ne vous déplacez pas au domicile");                         // [AM p. 8]
+  if (cureRecente) motifsSansP6.push("la cure précédente s'est terminée il y a moins de 6 semaines");   // [CIR]
+  if (autreMode) motifsSansP6.push("une pompe, un diffuseur ou une nutrition parentérale est en cours"); // [CIR]
+
+  let debut = actifs[0], installer = !motifsSansP6.length;
+  while (debut !== undefined) {
+    const fin = debut + PERIODE - 1;
+    const perfs = jours.slice(debut, fin + 1).reduce((a, b) => a + b, 0);
+    const forfaits = {};
+    for (const l of Object.keys(TABLES)) {
+      forfaits[l] = [...(installer ? [{ id: 6, qty: 1 }] : []), ...combinaison(perfs, l)];
+      forfaits[l].forEach(f => { totaux[l][f.id] = (totaux[l][f.id] || 0) + f.qty; });
+    }
+    periodes.push({ debut, fin, facturation: fin, perfs, forfaits, divergence: String(TABLE_GRAVITE_AM[perfs]) !== String(TABLE_GRAVITE[perfs]) });
+
+    const suivante = actifs.find(j => j > fin);
+    if (suivante === undefined) break;
+    const ecart = suivante - actifs.filter(j => j <= fin).pop();
+    debut = ecart >= PAUSE ? suivante : fin + 1;
+    installer = ecart >= DELAI_NOUVELLE_CURE && deplacement && !autreMode;
+  }
+  return { periodes, totaux, divergence: periodes.some(p => p.divergence), motifsSansP6, premiere: actifs[0], derniere: actifs[actifs.length - 1] };
+}
+
+// Prescription → calendrier. joursSemaine : null (tous les jours) ou liste 0 (dimanche) à 6 (samedi).
+function construireCalendrier({ duree, parJour, joursSemaine = null, premierJourSemaine = 1 }) {
+  if (!Number.isInteger(duree) || duree < 1 || duree > 365) throw new RangeError("Indiquez une durée entre 1 et 365 jours.");
+  return Array.from({ length: duree }, (_, i) => !joursSemaine || joursSemaine.includes((premierJourSemaine + i) % 7) ? parJour : 0);
+}
+
+// ─── Dates (AAAA-MM-JJ) ───
+function ajouterJours(iso, n) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+function joursEntre(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+
+// ─── Entretien intercure [AM p. 5, LPP II.3.3] ───
+// Voie non utilisée depuis 7 jours, 7 jours entre deux entretiens, 1 + 3 renouvellements sur 28 jours.
+function evaluerEntretiens(derniereUtilisation, dates) {
+  let dernier = null, nb = 0;
+  return [...dates].sort().map(date => {
+    const delta = joursEntre(derniereUtilisation, date);
+    if (delta < 7) return { date, statut: "non", motif: delta < 0 ? "Date antérieure à la dernière utilisation de la voie." : `La voie a été utilisée ${delta === 0 ? "le jour même" : `${delta} jour${delta > 1 ? "s" : ""} plus tôt`}. Il faut au moins 7 jours.` };
+    if (dernier && joursEntre(dernier, date) < 7) return { date, statut: "non", motif: "Moins de 7 jours après l'entretien précédent." };
+    if (delta > 28) { dernier = date; return { date, statut: "verifier", motif: "Plus de 28 jours après la dernière utilisation : les textes ne précisent pas la règle. Demandez à la CPAM." }; }
+    if (nb >= 4) return { date, statut: "non", motif: "Déjà 4 entretiens sur 28 jours." };
+    nb++; dernier = date;
+    return { date, statut: "oui", motif: `Entretien ${nb} sur 4 possibles en 28 jours.` };
+  });
+}
+
+
+// ═══ INTERFACE ═══
+const $ = id => document.getElementById(id);
+const coche = n => document.querySelector(`input[name="${n}"]:checked`)?.value;
+const aujourdhui = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const fmt = (iso, o) => new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", ...o }).format(new Date(iso + "T00:00:00Z"));
+const court = iso => fmt(iso, { day: "numeric", month: "short" });
+const long = iso => fmt(iso, { weekday: "long", day: "numeric", month: "long" });
+const jourSemaine = iso => new Date(iso + "T00:00:00Z").getUTCDay();
+const pl = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+$("maj").textContent = REGLES_A_JOUR_AU;
+
+let corrections = {}; // jour → nombre de perfusions corrigé à la main
+
+[["L", 1, "lundi"], ["M", 2, "mardi"], ["M", 3, "mercredi"], ["J", 4, "jeudi"], ["V", 5, "vendredi"], ["S", 6, "samedi"], ["D", 0, "dimanche"]].forEach(([l, v, nom]) =>
+  $("joursSemaine").insertAdjacentHTML("beforeend", `<label><input type="checkbox" value="${v}" aria-label="${nom}" ${[1, 3, 5].includes(v) ? "checked" : ""}><span>${l}</span></label>`));
+
+const LECTURES = {
+  am: { nom: "Lecture Assurance maladie (le payeur)", source: "Circulaire CNAM CIR-3/2022, p. 13 et 15", url: "https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" },
+  omedit: { nom: "Lecture OMéDIT Île-de-France", source: "Cas pratique, novembre 2025, p. 12", url: "https://www.omedit-idf.fr/wp-content/uploads/La-perfusion-a-domicile-et-sa-facturation-Perfadom-nov-25.pdf" },
+};
+const listeTotal = t => `<ul class="total">${[6, 18, 19, 20, 17].filter(i => t[i]).map(i => ligneForfait(i, t[i])).join("")}</ul>`;
+const listePeriode = fs => fs.map(f => `<span><b>${f.qty} ×</b> <span class="fluo">${FORFAITS[f.id].nom}</span></span>`).join("");
+
+function ligneForfait(id, qty) {
+  const f = FORFAITS[id];
+  return `<li><span class="qte">${qty} ×</span><span><span class="fluo">${f.nom}</span><span class="libelle">${f.label}</span></span>
+    <button type="button" class="code" data-code="${f.code}" aria-label="Copier le code LPP ${f.code}">${f.code}<small>Copier</small></button></li>`;
+}
+
+function calendrier() {
+  const debut = $("debut").value, duree = Number($("duree").value);
+  if (!debut) throw new RangeError("Indiquez la date de la première perfusion.");
+  const joursSem = coche("rythme") === "certains" ? [...document.querySelectorAll("#joursSemaine input:checked")].map(i => +i.value) : null;
+  if (joursSem && !joursSem.length) throw new RangeError("Choisissez au moins un jour de la semaine.");
+  const jours = construireCalendrier({ duree, parJour: +coche("parJour"), joursSemaine: joursSem, premierJourSemaine: jourSemaine(debut) });
+  Object.entries(corrections).forEach(([j, n]) => { while (jours.length <= +j) jours.push(0); jours[j] = n; });
+  return jours;
+}
+
+function rendreJours(de, a, jours, debut) {
+  let h = "";
+  for (let j = de; j <= a; j++) {
+    const n = jours[j] || 0, iso = ajouterJours(debut, j);
+    h += `<button type="button" class="jour${n ? " plein" : ""}" data-jour="${j}" aria-label="${long(iso)}, ${pl(n, "perfusion")}. Modifier"><small>${fmt(iso, { weekday: "short" }).replace(".", "")}</small><b>${n}</b><small>${fmt(iso, { day: "numeric" })}</small></button>`;
+  }
+  return `<div class="jours">${h}</div>`;
+}
+
+function rendre() {
+  const out = $("resultat");
+  $("joursSemaine").hidden = coche("rythme") !== "certains";
+  let jours;
+  try { jours = calendrier(); } catch (e) { out.innerHTML = `<p class="attente">${e.message}</p>`; return; }
+  if (!coche("deplacement")) { out.innerHTML = `<p class="attente">Indiquez si vous vous déplacez au domicile : le Perfadom 6 en dépend.</p>`; return; }
+
+  const debut = $("debut").value, autreMode = $("autreMode").checked;
+  const r = calculerCure({ jours, deplacement: coche("deplacement") === "oui", cureRecente: $("cureRecente").checked, autreMode });
+  const modifie = Object.keys(corrections).length > 0;
+  const revenir = modifie ? `<button type="button" class="lien" id="revenir">Revenir au rythme prescrit</button>` : "";
+  if (!r.periodes.length) { out.innerHTML = `<p class="attente">Aucune perfusion dans ce calendrier.</p>${revenir}${rendreJours(0, jours.length - 1, jours, debut)}`; return; }
+
+  let h = `<h2>À facturer</h2><p class="fiche">Ordonnance ou patient : ______________________________</p>`;
+  if (r.divergence) {
+    h += `<p class="info attention">Les sources divergent pour cette ordonnance. À vous de trancher.</p>`;
+    h += Object.entries(LECTURES).map(([l, x]) => `<section class="lecture"><h3>${x.nom}</h3><p class="source">Source : <a href="${x.url}" target="_blank" rel="noopener">${x.source}</a></p>${listeTotal(r.totaux[l])}</section>`).join("");
+    h += `<p class="fiche">Lecture retenue : ☐ Assurance maladie &nbsp; ☐ OMéDIT</p>`;
+  } else h += listeTotal(r.totaux.am);
+  if (r.motifsSansP6.length) h += `<p class="info">Pas de Perfadom 6${r.totaux.am[6] ? " au départ" : ""} : ${r.motifsSansP6.join(" ; ")}.</p>`;
+  if (autreMode) h += `<p class="info attention">Un autre mode de perfusion est en cours : ce résultat ne vaut que pour la gravité seule. Vérifiez le cumul avec le prestataire.</p>`;
+  h += `<div class="actions"><button type="button" class="secondaire" id="imprimer">Imprimer</button></div>`;
+  h += `<h2>Semaine par semaine</h2><p class="aide">Touchez un jour pour corriger le nombre de perfusions réalisées.</p>`;
+
+  let vu = 0;
+  r.periodes.forEach((p, i) => {
+    if (p.debut > vu) h += `<div class="pause"><div class="entete">${i ? "Pause, rien à facturer" : "Avant la première perfusion"}</div>${rendreJours(vu, p.debut - 1, jours, debut)}</div>`;
+    h += `<article class="periode"><div class="entete">Du ${court(ajouterJours(debut, p.debut))} au ${court(ajouterJours(debut, p.fin))}<span>${pl(p.perfs, "perfusion")}</span></div>
+      ${rendreJours(p.debut, p.fin, jours, debut)}
+      <div class="verdict">${p.divergence ? Object.entries(LECTURES).map(([l, x]) => `<span class="sens">${x.nom}</span>${listePeriode(p.forfaits[l])}`).join("") : listePeriode(p.forfaits.am)}
+      <span class="date">À facturer à partir du <b>${long(ajouterJours(debut, p.facturation))}</b></span></div></article>`;
+    vu = p.fin + 1;
+  });
+  if (jours.length > vu) h += `<div class="pause"><div class="entete">Sans perfusion, rien à facturer</div>${rendreJours(vu, jours.length - 1, jours, debut)}</div>`;
+  h += `<button type="button" class="lien" id="prolonger">Ajouter une semaine au calendrier</button> ${revenir}`;
+  if ($("voie").value) h += `<p class="info">Voie centrale : un entretien est facturable à partir du ${long(ajouterJours(debut, r.derniere + 7))}, si la voie n'est pas réutilisée d'ici là.</p><button type="button" class="lien" id="versEntretien">Prévoir les entretiens</button>`;
+  h += `<p class="fiche">Sources : circulaire CNAM CIR-3/2022 ; fiche de l'Assurance maladie, août 2019 ; LPP, II.3, extrait de mai 2019 ; OMéDIT Île-de-France, novembre 2025.</p>`;
+  out.innerHTML = h;
+  out.dataset.derniere = ajouterJours(debut, r.derniere);
+}
+
+$("ordonnance").addEventListener("input", e => {
+  if (["debut", "parJour", "duree", "rythme"].includes(e.target.id || e.target.name) || e.target.closest("#joursSemaine")) corrections = {};
+  rendre();
+});
+const pas = d => { $("duree").value = Math.min(365, Math.max(1, (Number($("duree").value) || 0) + d)); corrections = {}; rendre(); };
+$("moins").onclick = () => pas(-1);
+$("plus").onclick = () => pas(1);
+
+function remettreAZero() {
+  corrections = {};
+  $("ordonnance").reset();
+  $("debut").value = aujourdhui();
+  rendre();
+}
+
+// « Nouvelle ordonnance » vide les deux onglets. La saisie effacée reste récupérable jusqu'à la saisie suivante, en mémoire seulement.
+let efface = null;
+const champs = () => [...document.querySelectorAll(".saisie input, .saisie select")];
+function oublierEfface() { efface = null; $("efface").textContent = ""; $("annuler").hidden = true; }
+function nouvelleOrdonnance() {
+  efface = { champs: champs().map(c => [c.value, c.checked]), corrections, dates };
+  $("v-entretien").querySelector("form").reset();
+  remettreAZero(); proposer();
+  $("efface").textContent = "Saisie effacée."; $("annuler").hidden = false;
+  document.querySelector(".onglets").scrollIntoView();
+}
+function annulerEffacement() {
+  champs().forEach((c, i) => { [c.value, c.checked] = efface.champs[i]; });
+  ({ corrections, dates } = efface);
+  oublierEfface(); rendre(); rendreEntretiens(); $("nouvelle").focus();
+}
+document.addEventListener("input", oublierEfface);
+
+async function copier(b) {
+  const code = b.dataset.code;
+  let ok = true;
+  try { await navigator.clipboard.writeText(code); }
+  catch {
+    const t = document.createElement("textarea"); t.value = code; t.style.position = "fixed"; document.body.append(t); t.select();
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    t.remove();
+  }
+  const s = b.querySelector("small"); s.textContent = ok ? "Copié" : "Copie impossible";
+  setTimeout(() => { s.textContent = "Copier"; }, 1500);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (efface && b.matches("#moins, #plus, [data-jour], #prolonger")) oublierEfface();
+  if (b.dataset.code) copier(b);
+  else if (b.dataset.jour) {
+    const j = b.dataset.jour; corrections[j] = ((calendrier()[j] || 0) + 1) % (MAX_PERF_JOUR + 1);
+    rendre(); document.querySelector(`[data-jour="${j}"]`)?.focus({ preventScroll: true });
+  }
+  else if (b.id === "revenir") { corrections = {}; rendre(); }
+  else if (b.id === "prolonger") { const n = Math.max(calendrier().length, Math.max(...[...document.querySelectorAll("[data-jour]")].map(x => +x.dataset.jour)) + 1); corrections[n + 6] = 0; rendre(); }
+  else if (b.id === "imprimer") window.print();
+  else if (b.id === "nouvelle") nouvelleOrdonnance();
+  else if (b.id === "annuler") annulerEffacement();
+  else if (b.id === "versEntretien") {
+    document.querySelector(`input[name="typeVoie"][value="${$("voie").value}"]`).checked = true;
+    $("derniere").value = $("resultat").dataset.derniere; proposer(); ouvrir("entretien"); scrollTo(0, 0);
+  }
+});
+
+// ─── Entretien ───
+let dates = [];
+function proposer() { const d = $("derniere").value; dates = d ? [7, 14, 21, 28].map(n => ajouterJours(d, n)) : []; rendreEntretiens(); }
+function rendreEntretiens() {
+  const out = $("entretiens"), d = $("derniere").value, id = coche("typeVoie");
+  if (!d) { out.innerHTML = `<p class="attente">Indiquez la dernière utilisation de la voie pour voir les dates facturables.</p>`; return; }
+  dates.sort();
+  const ev = evaluerEntretiens(d, dates), oui = ev.filter(x => x.statut === "oui").length;
+  const mot = { oui: "Facturable.", non: "Non facturable.", verifier: "À vérifier." };
+  out.innerHTML = `<h2>À facturer</h2>${oui ? `<ul class="total">${ligneForfait(id, oui)}</ul>` : `<p class="info">Aucun entretien facturable à ces dates.</p>`}
+    <p class="aide">Remplacez les dates proposées par celles des entretiens réalisés.</p>
+    <div class="dates">${ev.map((x, i) => `<div class="entretien"><input type="date" value="${x.date}" data-i="${i}" aria-label="Date de l'entretien ${i + 1}"><button type="button" class="secondaire" data-retirer="${i}">Retirer</button><p class="${x.statut}"><b>${mot[x.statut]}</b> ${x.motif}</p></div>`).join("")}</div>
+    <button type="button" class="lien" id="ajouter">Ajouter une date</button>
+    <p class="info">Ne facturez pas l'entretien si la voie a servi à une perfusion dans les 7 jours précédents.</p>`;
+}
+$("v-entretien").addEventListener("change", e => {
+  if (e.target.id === "derniere") proposer();
+  else if (e.target.name === "typeVoie") rendreEntretiens();
+  else if (e.target.dataset.i && e.target.value) { dates[e.target.dataset.i] = e.target.value; rendreEntretiens(); }
+});
+$("entretiens").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.retirer) { dates.splice(b.dataset.retirer, 1); rendreEntretiens(); }
+  if (b.id === "ajouter") { dates.push(ajouterJours(dates.at(-1) || $("derniere").value, 7)); rendreEntretiens(); }
+});
+
+// ─── Onglets ───
+function ouvrir(nom) {
+  for (const n of ["gravite", "entretien"]) {
+    const actif = n === nom;
+    $("v-" + n).hidden = !actif; $("t-" + n).setAttribute("aria-selected", actif); $("t-" + n).tabIndex = actif ? 0 : -1;
+  }
+}
+for (const n of ["gravite", "entretien"]) {
+  $("t-" + n).onclick = () => ouvrir(n);
+  $("t-" + n).onkeydown = e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const autre = n === "gravite" ? "entretien" : "gravite"; ouvrir(autre); $("t-" + autre).focus(); } };
+}
+remettreAZero();
+rendreEntretiens();
+</script>
+</body>
+</html>

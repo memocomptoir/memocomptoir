@@ -1,0 +1,126 @@
+/* Outil Benzodiazépines */
+.bz h1{margin-bottom:16px}
+.bz [hidden]{display:none!important}
+.bz .beta{margin:0 0 20px;padding:14px 16px;border:3px solid var(--fonce);border-radius:14px}
+.bz .beta strong{display:block;font-size:.96rem}
+.bz .beta p{margin:0 0 8px}
+.bz .choix{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:0 0 22px;padding:0;border:0;min-width:0}
+.bz .choix legend{margin-bottom:8px;padding:0;font-weight:700}
+.bz .choix button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:10px;border-width:4px;border-radius:20px;font-size:1.1rem;line-height:1.15}
+.bz .choix svg{flex:0 0 auto;width:36px;height:36px;color:var(--fonce)}
+.bz .choix button:is(:hover,[aria-pressed=true]) svg{color:#fff}
+.feuille .ligne{display:inline-block;width:60%;height:1.3em;border-bottom:1.5px solid #000;vertical-align:bottom}
+.bz .choisir{margin:0 0 4px}
+.bz label{display:block;margin-bottom:6px;font-weight:700}
+.bz .aide{margin:8px 0 0;color:var(--gris);font-size:.84rem}
+.bz :is(button,input,select,h2,summary):focus-visible{outline:4px solid #111;outline-offset:3px}
+.bz .puces{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;max-width:none;margin:10px 0 0;padding:0;list-style:none}
+.bz .puces li{margin:0}
+.bz .puces button{width:100%;height:100%;min-height:44px;padding:3px 9px;border-width:2px;border-radius:10px;font-size:.8125rem;line-height:1.15;overflow-wrap:anywhere}
+.bz .puces small{font-size:.8125rem}
+.bz button{min-height:52px;padding:8px 18px;border:3px solid var(--fonce);border-radius:14px;background:#fff;color:#111;font:700 .88rem/1.25 Atkinson,Verdana,sans-serif;text-align:left;cursor:pointer}
+.bz button:hover,.bz button[aria-pressed=true]{background:var(--fonce);color:#fff}
+.bz button small{display:block;font-weight:400;font-size:.8125rem}
+.bz button.noir{min-height:60px;padding:10px 26px;background:#111;border-color:#111;color:#fff}
+.bz button.noir:hover{background:#3a3a3a}
+.bz .titre{margin:32px 0 2px;font-size:clamp(1.36rem,4vw,1.84rem)}
+.bz h3{margin:28px 0 8px;font-size:1.04rem}
+.bz .sous{margin:0 0 16px;font-size:.92rem}
+.bz .cartes{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.bz .cartes.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bz .carte{padding:18px;border:4px solid var(--fonce);border-radius:24px}
+.bz .carte h3{margin:0;font-size:1.2rem;overflow-wrap:anywhere}
+.bz .dose{margin:2px 0 8px;font-size:1rem;font-weight:700}
+.bz .duo{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:center}
+.bz .deux .duo{grid-template-columns:minmax(0,1fr);gap:8px}
+.bz .carte svg{width:100%;height:auto}
+.bz svg text{font-family:Atkinson,Verdana,sans-serif;fill:#111}
+.bz .notes{width:100%;border-collapse:collapse}
+.bz .notes th,.bz .notes td{padding:9px 4px;border-bottom:2px solid #d5d5d5;text-align:left;font-weight:400;line-height:1.25}
+.bz .notes td{white-space:nowrap}
+.bz .notes b{font-size:1.12rem}
+.bz .avis{margin:14px 0 0;padding:12px 18px;border-left:8px solid #111;background:#f1f1f1;border-radius:0 14px 14px 0;max-width:none}
+.bz select{width:100%;max-width:26em;min-height:56px;padding:0 12px;border:3px solid var(--fonce);border-radius:14px;background:#fff;color:#111;font:700 1rem Atkinson,Verdana,sans-serif}
+.bz summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}
+.bz .sources{margin-top:36px;padding-top:14px;border-top:2px solid #111;font-size:.84rem}
+.bz .sources ul,.bz .sources p{max-width:46em}
+.bz .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+
+/* Fiche patient A4, mêmes règles à l’écran et à l’impression */
+.bz .feuille{margin-top:20px;padding:22px;border:2px solid #111;color:#000}
+.feuille h2{margin:0 0 6px;font-size:1.52rem;line-height:1.15}
+.feuille h3{margin:18px 0 4px;font-size:.96rem}
+.feuille p,.feuille ul{max-width:none;margin-bottom:6px}
+.feuille .regle{margin:12px 0;padding:10px 14px;border:3px solid #000;font-size:.96rem;font-weight:700}
+.feuille table{width:100%;border-collapse:collapse;table-layout:fixed}
+.feuille th,.feuille td{border:2px solid #000;padding:0;text-align:left}
+.feuille thead th{padding:4px 8px}
+.feuille .c1{width:17%}.feuille .c3{width:33%}
+.feuille input{display:block;width:100%;height:46px;padding:0 8px;border:0;border-radius:0;background:#fff;color:#000;font:1rem Atkinson,Verdana,sans-serif}
+.feuille textarea{display:block;width:100%;min-height:46px;padding:10px 8px;border:0;border-radius:0;background:#fff;color:#000;font:1rem/1.3 Atkinson,Verdana,sans-serif;resize:none;overflow:hidden;field-sizing:content}
+.feuille .signes{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.feuille .contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:12px}
+.feuille .contacts span{display:flex;gap:6px;align-items:flex-end;height:38px;white-space:nowrap}
+.feuille .contacts span::after{content:"";flex:1;border-bottom:1.5px solid #000}
+.feuille .bas{margin-top:12px;font-size:.8125rem}
+@media screen and (max-width:760px){
+  .bz .duo,.bz .cartes.deux{grid-template-columns:minmax(0,1fr)}
+  .bz .carte{padding:14px}
+  .bz .feuille{padding:14px}
+  .feuille .signes,.feuille .contacts{grid-template-columns:1fr}
+}
+@media screen and (max-width:560px){
+  .feuille thead{display:none}
+  .feuille table,.feuille tbody,.feuille tr,.feuille td{display:block;width:auto}
+  .feuille tr{margin-bottom:12px;border:2px solid #000}
+  .feuille td{display:flex;align-items:center;border:0;border-bottom:1px solid #999}
+  .feuille td::before{content:attr(data-t);flex:0 0 5.2em;padding-left:8px;font-weight:700}
+  .feuille td:last-child{border-bottom:0}
+}
+/* Marge de page nulle : le navigateur n'a plus la place d'écrire l'adresse, le titre et la date.
+   La marge est rendue par le corps de la page. */
+@page{size:A4;margin:0}
+@media print{
+  body{margin:0;padding:11mm 15mm 6mm}
+  .bz .carte,.bz .avis{border-color:#000;background:none;break-inside:avoid}
+  .bz .carte{border-width:2px}
+  .bz .duo{grid-template-columns:85mm 1fr}
+  .bz .non-imp{display:none}
+  .bz .beta{border-width:1px;padding:1mm 3mm;margin:0 0 2mm}.bz .beta p{margin:0}.bz .beta strong{font-size:10pt}.bz .beta :is(.retours,details){display:none}
+  body:not(.fiche)>header{display:none}
+  body:not(.fiche) .bz{font-size:10pt;line-height:1.3}
+  .bz h1{font-size:13pt;margin:0}.bz .maj{margin:0 0 2mm;font-size:9pt}
+  .bz .sous,.bz .rcp{margin:0 0 2mm;font-size:10pt}.bz .dose{font-size:12pt}
+  .bz .carte{padding:3mm 4mm}.bz .cartes.deux svg{max-width:68mm;margin:auto}
+  .bz .notes th,.bz .notes td{padding:1mm}.bz .notes b{font-size:13pt}
+  .bz .avis{padding:1mm 4mm;margin-top:2mm;border-left-width:4px}
+  .bz h3{margin:3mm 0 1mm;font-size:12pt}.bz ul,.bz p{margin-bottom:1.5mm}
+  .bz .sources{margin-top:3mm;padding-top:2mm;font-size:9pt}
+  main .sources a[href^="http"]::after{content:none}
+  .bz .titre{margin:2mm 0 0;font-size:19pt}
+  .bz .encre{fill:#000!important;stroke:#000!important}
+  body:not(.fiche) .bz .ecran>:is(.choix,.intro,#choixEtoile){display:none}
+  body:not(.fiche) #patient{display:none}
+  body.fiche .bz .ecran,body.fiche>header{display:none}
+  body.fiche .feuille{margin:0;padding:0;border:0;font-size:11.5pt;line-height:1.3}
+  .feuille h2{font-size:21pt;margin:0 0 2mm}
+  .feuille h3{font-size:13pt;margin:3.5mm 0 1mm}
+  .feuille .regle{font-size:13pt;margin:3mm 0;padding:2.5mm 4mm}
+  .feuille input{height:10mm;font-size:12pt}
+  .feuille .contacts{margin-top:2mm}.feuille .contacts span{height:8mm}
+  .feuille textarea{min-height:10mm;padding:1mm 2mm;font-size:11.5pt;line-height:1.15}.feuille td{vertical-align:middle}.feuille tr{break-inside:avoid}
+  .feuille.dense textarea{padding:.5mm 2mm;font-size:10pt;line-height:1.1}.feuille.dense h3{margin-top:2mm}.feuille.dense :is(p,ul,li){margin-bottom:.5mm}.feuille.dense .regle{margin:2mm 0;padding:1.5mm 4mm}
+  .feuille input::placeholder{color:transparent}
+  .feuille .bas{font-size:9pt}
+  main .feuille a[href^="http"]::after{content:none}
+}
+
+.bz .rcp{color:var(--gris);font-size:.84rem}
+@media print{.bz .rcp{font-size:9.5pt;color:#000}}
+@media print{body:not(.fiche) .bz :is(p,ul){max-width:none}.bz .cartes.deux svg{max-width:60mm!important}body:not(.fiche) main .bz .rcp a::after{content:none}.bz .sources li{margin-bottom:.5mm}}
+.bz .champs{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;max-width:46em;margin:16px 0 8px}
+.bz .champs p{margin:0;min-width:0}.bz .champs .large{grid-column:1/-1}
+.bz .champs :is(input,select){display:block;width:100%;max-width:none;min-height:56px;padding:0 12px;border:3px solid var(--fonce);border-radius:14px;background:#fff;color:#111;font:1rem Atkinson,Verdana,sans-serif}
+@media screen and (max-width:560px){.bz .champs{grid-template-columns:1fr}}
+@media screen and (max-width:480px){.bz .puces{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bz .puces button{padding:3px 5px;font-size:.8125rem}.bz .puces small{font-size:.8rem}}
+.bz #fEfface{margin:6px 0;font-weight:700}.bz #fEfface:empty{display:none}

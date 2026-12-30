@@ -1,0 +1,19 @@
+# Source : affiche RESPADD / Pr M. Ansseau, juin 2025. Notes 0-5 mesurees sur le dessin vectoriel. Reutilisation soumise a l'accord ecrit du RESPADD (voir DONNEES.md).
+molecule;dose_affiche;anxiete_somatique;anxiete_psychique;antiepileptique;myorelaxant;hypnosedatif
+alprazolam;0,5 mg;4;3;2;1;2
+bromazepam;12 mg;4;5;3;3;3
+clobazam;20 mg;2;3;3;1;1
+clonazepam;2 mg;2;2;5;2;4
+clorazepate;15 mg;4;3;3;2;2
+clotiazepam;10 mg;3;3;2;1;2
+diazepam;10 mg;4;5;4;5;3
+estazolam;;;;;;
+loflazepate;2 mg;2;3;2;3;3
+loprazolam;2 mg;3;2;2;2;4
+lorazepam;2,5 mg;5;4;2;2;3
+lormetazepam;2 mg;4;3;2;2;4
+nitrazepam;5 mg;2;3;3;2;4
+oxazepam;;3;4;2;2;3
+prazepam;;3;4;2;1;2
+zolpidem;10 mg;1;1;1;1;3
+zopiclone;7,5 mg;1;2;1;1;3

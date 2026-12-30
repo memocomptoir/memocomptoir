@@ -1,0 +1,14 @@
+/* Calcul de réduction de la fiche patient */
+.calc{margin:18px 0;padding:16px;border:4px dashed #111;border-radius:20px}
+.calc h3{margin:0 0 6px!important}
+.calc .prises{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:46em;margin:10px 0}
+.calc .prises label,.calc .reg label{font-weight:700}
+.calc :is(select,input){display:block;width:100%;max-width:none!important;min-height:52px;padding:0 10px;border:3px solid var(--fonce);border-radius:12px;background:#fff;color:#111;font:1rem Atkinson,Verdana,sans-serif}
+.calc .reg{display:grid;gap:12px;max-width:46em;margin:12px 0}
+.calc .reg p{margin:0}
+.calc table{width:100%;border-collapse:collapse;margin:12px 0}
+.calc th,.calc td{padding:7px 6px;border-bottom:2px solid #d5d5d5;text-align:left;vertical-align:top}
+.calc .fort{font-weight:700}
+.feuille .aValider{margin:0 0 8px;font-weight:700}
+@media screen and (max-width:560px){.calc .prises{grid-template-columns:1fr 1fr}.calc table{font-size:.85rem}.calc th,.calc td{padding:6px 3px}}
+@media print{.feuille .aValider{margin:0 0 1.5mm;font-size:10.5pt}}

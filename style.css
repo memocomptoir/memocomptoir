@@ -7,6 +7,8 @@
 .ambre{--fond:#fdebc2;--fonce:#7d4e00}
 .vert{--fond:#d2f0ea;--fonce:#0b5f53}
 .brique{--fond:#fbe1da;--fonce:#8a2f1b}
+.prune{--fond:#f7e1ee;--fonce:#7a1f5c}
+.violet{--fond:#e9e2f7;--fonce:#53308f}
 
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--encre);font:.95rem/1.5 Atkinson,Verdana,sans-serif}
@@ -27,12 +29,13 @@ ul{padding-left:1.2em}
 li{margin-bottom:6px}
 
 /* Accueil : un gros bouton carré par outil */
-.outils{display:grid;grid-template-columns:repeat(auto-fill,156px);gap:14px;margin:0 0 24px;padding:0;max-width:680px;list-style:none}
+.outils{display:grid;grid-template-columns:repeat(auto-fill,156px);gap:14px;margin:0 0 24px;padding:0;max-width:510px;list-style:none}
 .outils li{margin:0}
 .outil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:156px;height:156px;padding:6px;background:var(--fond);border:3px solid var(--fonce);border-radius:20px;text-align:center;text-decoration:none;font-size:.8125rem;line-height:1.25}
 .outil svg{width:60px;height:60px;margin-bottom:4px;color:var(--fonce)}
 .outil strong{font-size:1rem;line-height:1.2}
 .badge{margin-top:3px;padding:1px 9px;background:var(--fonce);color:#fff;border-radius:99px;font-size:.75rem}
+.bientot{background:#fff;color:var(--fonce);box-shadow:inset 0 0 0 1.5px var(--fonce)}
 .outil:hover,.outil:active{background:var(--fonce);color:#fff}
 .outil:hover svg,.outil:active svg{color:#fff}
 

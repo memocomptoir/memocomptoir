@@ -3,7 +3,6 @@
 const D = BENZO, $ = id => document.getElementById(id), NR = "non renseigné";
 const AXES = [["Anxiété somatique (angoisse)", ["Anxiété", "somatique"]], ["Anxiété psychique", ["Anxiété", "psychique"]], ["Effet antiépileptique", ["Anti-", "épileptique"]], ["Effet myorelaxant", ["Myo-", "relaxant"]], ["Effet hypno-sédatif", ["Hypno-", "sédatif"]]];
 const MOTS = ["nul", "très faible", "faible", "moyen", "puissant", "très puissant"];
-const AFFICHE = "https://www.respadd.org/publications/les-benzodiazepines-et-leurs-etoiles/", ARTICLE = "https://orbi.uliege.be/handle/2268/257616";
 const HAS = "https://www.has-sante.fr/upload/docs/application/pdf/2015-06/";
 const lien = c => `https://base-donnees-publique.medicaments.gouv.fr/medicament/${c}/extrait`;
 const norm = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -46,7 +45,7 @@ ${vide(m) ? `<p class="avis">Cette molécule ne figure pas sur l’affiche. Ses 
 let choisi = null, autre = null;
 $("liste").innerHTML = `<ul class="puces">${D.mol.map(m => `<li><button type="button" data-k="${m.k}" aria-pressed="false">${esc(m.n.split(" ")[0])}<small>${esc(m.b.join(", ") || "génériques")}</small></button></li>`).join("")}</ul>`;
 function montrer(m) {
-  if (m !== choisi) { autre = null; $("patient").innerHTML = ""; }
+  if (m !== choisi) autre = null;
   choisi = m;
   let ind = "", ul = false;
   m.ind.forEach(([p, t]) => { if (p && !ul) ind += "<ul>"; if (!p && ul) ind += "</ul>"; ul = !!p; ind += p ? `<li>${esc(t)}</li>` : `<p>${esc(t)}</p>`; });
@@ -59,12 +58,12 @@ function montrer(m) {
 <select id="autre"><option value="">Aucune</option>${D.mol.filter(x => x !== m).map(x => `<option value="${x.k}"${x === autre ? " selected" : ""}>${esc(x.n)}${x.b.length ? " (" + esc(x.b.join(", ")) + ")" : ""}</option>`).join("")}</select>
 <div class="actions"><button type="button" class="noir" id="impEtoile">Imprimer l’étoile</button><button type="button" class="noir" id="ouvrir">Préparer la fiche patient</button><button type="button" id="retour">Choisir un autre médicament</button></div></div>
 <h3>Indications officielles</h3>${ind}
-<p class="rcp">Source : RCP de <a href="${lien(m.ref)}">${esc(m.refn)}</a>, mis à jour le ${m.rcp}. Elles peuvent différer selon la présentation.</p>
+<p class="rcp"><a href="${lien(m.ref)}">Source : RCP de ${esc(m.refn.split(",")[0])}, ${m.rcp}</a>. Peut différer selon la présentation.</p>
 <details class="non-imp"><summary>${m.p.length === 1 ? "La présentation orale commercialisée et son RCP" : `Les ${m.p.length} présentations orales commercialisées et leur RCP`}</summary><ul>${m.p.map(p => `<li><a href="${lien(p[0])}">${esc(p[1])}</a></li>`).join("")}</ul></details>`;
   $("autre").onchange = e => { autre = D.mol.find(x => x.k === e.target.value) || null; montrer(m); $("autre").focus(); };
   $("retour").onclick = () => { $("choisir").focus({ preventScroll: true }); $("choisir").scrollIntoView(); };
-  $("impEtoile").onclick = () => imprimer(false);
-  $("ouvrir").onclick = () => { fiche(m); $("patient").querySelector("h2").focus(); $("patient").scrollIntoView(); };
+  $("impEtoile").onclick = () => window.print();
+  $("ouvrir").onclick = () => { fiche(m); aller("patient"); const t = $("patient").querySelector("h2"); t.focus({ preventScroll: true }); t.scrollIntoView(); };
 }
 
 // ─── Fiche patient : les paliers sont écrits par le professionnel, l'outil ne calcule rien ───
@@ -74,7 +73,7 @@ function fiche(m) {
   $("patient").innerHTML = `<div class="ecran"><h2 class="titre" tabindex="-1">Fiche patient</h2>
 <p>Remplissez les champs utiles, ou imprimez la fiche vide pour l’écrire à la main. Rien n’est enregistré ni envoyé.</p>
 <div class="champs">
-<p class="large"><label for="fMed">Médicament</label><select id="fMed">${D.mol.map(x => `<optgroup label="${esc(x.n)}"><option value="${x.k}"${x === m ? " selected" : ""}>${esc(nom(x))}, dosage non précisé</option>${x.p.map(p => `<option value="${x.k}|${p[0]}">${esc(p[1])}</option>`).join("")}</optgroup>`).join("")}</select></p>
+<p class="large"><label for="fMed">Médicament</label><select id="fMed"><option value="">Choisir le médicament</option>${D.mol.map(x => `<optgroup label="${esc(x.n)}"><option value="${x.k}"${x === m ? " selected" : ""}>${esc(nom(x))}, dosage non précisé</option>${x.p.map(p => `<option value="${x.k}|${p[0]}">${esc(p[1])}</option>`).join("")}</optgroup>`).join("")}</select></p>
 <p class="large"><label for="fPoso">Posologie actuelle</label><input id="fPoso" autocomplete="off" placeholder="telle qu’écrite sur l’ordonnance"></p>
 <p><label for="fDebut">Début de la première étape</label><input id="fDebut" type="date"></p>
 <p><label for="fDuree">Durée de chaque étape</label><select id="fDuree"><option value="">À écrire à la main</option>${[1, 2, 3, 4].map(n => `<option value="${n}">${n} semaine${n > 1 ? "s" : ""}</option>`).join("")}</select></p>
@@ -86,7 +85,7 @@ function fiche(m) {
 <li><a href="${HAS}fiche_memo_rapport_elaboration_arret_benzodiazepines__2015_06_17.pdf">HAS, rapport de juin 2015</a> : arrêt sur 4 à 10 semaines le plus souvent. Il cite aussi une recommandation britannique : 5 à 10 % toutes les 1 à 2 semaines, ou un huitième toutes les 2 semaines.</li></ul>
 <p>Ces repères diffèrent : le prescripteur choisit.</p></details>
 <p>Deux documents plus complets existent : le <a href="${HAS}fm_has_-_calendrier_de_suivi.pdf">calendrier de suivi de la HAS</a> (juin 2015) et l’<a href="https://www.omedit-grand-est.ars.sante.fr/media/136531/download">ordonnance de déprescription de l’OMéDIT Grand Est</a> (septembre 2024).</p>
-<div class="actions"><button type="button" class="noir" id="impFiche">Imprimer la fiche</button><button type="button" id="fermer">Fermer la fiche</button></div></div>
+<div class="actions"><button type="button" class="noir" id="impFiche">Imprimer la fiche</button><button type="button" id="vider">Vider la fiche</button></div></div>
 <section class="feuille"><h2>J’arrête progressivement mon médicament</h2>
 <p><b>Médicament : <span id="oMed"></span></b></p><p id="oPoso" hidden></p>
 <p class="regle">N’arrêtez pas d’un coup. Ne changez pas la dose sans en parler à votre médecin ou à votre pharmacien.</p>
@@ -97,13 +96,14 @@ function fiche(m) {
 <div class="signes"><ul><li>anxiété, nervosité, irritabilité</li><li>insomnie, cauchemars</li><li>maux de tête, fatigue</li></ul><ul><li>raideurs ou faiblesse musculaires</li><li>tremblements, palpitations, vertiges</li><li>nausées, perte d’appétit</li></ul></div>
 <p><b>En cas de convulsions ou de confusion, appelez le 15 ou le 112.</b></p>
 <div class="contacts"><span>Médecin :</span><span>Tél. :</span><span>Pharmacie :</span><span>Tél. :</span><span>Prochain rendez-vous :</span></div>
-<p class="bas">Sources : HAS, signes rapportés lors de l’arrêt des benzodiazépines, juin 2015 ; ANSM, brochure « Anxiété et médicaments », avril 2025 ; RCP de <span id="oRcp"></span>. Fiche Mémo Comptoir mise à jour le ${D.maj}. Elle ne remplace pas l’avis de votre médecin.</p></section>`;
+<p class="bas">Sources : HAS, signes rapportés lors de l’arrêt des benzodiazépines, juin 2015 ; ANSM, brochure « Anxiété et médicaments », avril 2025<span id="oRcp"></span>. Fiche Mémo Comptoir mise à jour le ${D.maj}. Elle ne remplace pas l’avis de votre médecin.</p></section>`;
   const maj = () => {
     const [k, c] = $("fMed").value.split("|"), x = D.mol.find(y => y.k === k), p = c && x.p.find(y => y[0] === c);
-    $("oMed").textContent = p ? (norm(p[1]).startsWith(x.N.split(" ")[0]) ? p[1] : `${p[1]} (${x.n.toLowerCase()})`) : nom(x);
-    $("oRcp").textContent = `${x.refn}, ${x.rcp}`;
+    $("oMed").className = x ? "" : "ligne";
+    $("oMed").textContent = !x ? "" : p ? (norm(p[1]).startsWith(x.N.split(" ")[0]) ? p[1] : `${p[1]} (${x.n.toLowerCase()})`) : nom(x);
+    $("oRcp").textContent = x ? ` ; RCP de ${x.refn}, ${x.rcp}` : "";
     $("oPoso").hidden = !$("fPoso").value.trim(); $("oPoso").textContent = `Posologie actuelle : ${$("fPoso").value.trim()}`;
-    $("fAvis").innerHTML = x.e ? `<p class="avis"><b>${esc(x.n)} : traitement possible d’une épilepsie.</b> Vérifiez l’indication. Cette fiche ne convient pas à un traitement antiépileptique.</p>` : "";
+    $("fAvis").innerHTML = x && x.e ? `<p class="avis"><b>${esc(x.n)} : traitement possible d’une épilepsie.</b> Vérifiez l’indication. Cette fiche ne convient pas à un traitement antiépileptique.</p>` : "";
   };
   const dates = () => {                       // dates seulement : aucune dose n'est calculée
     const d = $("fDebut").value, n = +$("fDuree").value; if (!d || !n) return;
@@ -118,11 +118,17 @@ function fiche(m) {
     L.forEach(i => { i.value = ""; });
     $("fEfface").textContent = plein ? "Médicament changé : la posologie, les doses et le ressenti ont été effacés." : ""; maj();
   }; $("fDebut").onchange = $("fDuree").onchange = dates; maj();
-  $("impFiche").onclick = () => imprimer(true);
-  $("fermer").onclick = () => { $("patient").innerHTML = ""; ($("ouvrir") || $("choisir")).focus(); };
+  $("impFiche").onclick = () => window.print();
+  $("vider").onclick = () => { fiche(null); $("fMed").focus(); };
 }
-function imprimer(f) { document.body.classList.toggle("fiche", f); window.print(); }
-window.addEventListener("afterprint", () => document.body.classList.remove("fiche"));
+// ─── Choix en haut : les étoiles ou la fiche. La partie affichée est celle qui s'imprime ───
+function aller(mode) {
+  document.querySelectorAll(".choix button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  $("choixEtoile").hidden = $("etoile").hidden = mode !== "etoile"; $("patient").hidden = mode !== "patient";
+  document.body.classList.toggle("fiche", mode === "patient");
+  if (mode === "patient" && !$("patient").firstChild) fiche(null);
+}
+document.querySelector(".choix").addEventListener("click", e => { const b = e.target.closest("button"); if (b) aller(b.dataset.mode); });
 
 $("liste").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -130,10 +136,6 @@ $("liste").addEventListener("click", e => {
   $("liste").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   const t = $("etoile").querySelector("h2"); t.focus({ preventScroll: true }); t.scrollIntoView();
 });
-$("sources").innerHTML = `<p><b>Sources</b></p><ul>
-<li>Étoiles : <a href="${AFFICHE}">« Les benzodiazépines et leurs étoiles »</a>, RESPADD, © Pr Marc Ansseau (Université de Liège), juin 2025, avec l’accord du RESPADD. Notes relevées sur l’affiche, dessin refait.</li>
-<li>Méthode : <a href="${ARTICLE}">M. Ansseau, Journal de Pharmacie de Belgique</a>, 2004. Chaque étoile montre la plus forte dose orale vendue en Belgique. La note antiépileptique vient de la littérature.</li>
-<li>Noms et indications : <a href="https://base-donnees-publique.medicaments.gouv.fr/">Base de données publique des médicaments</a>, mise à jour du ${D.bdpm}.</li>
-<li>Fiche patient : HAS, <a href="${HAS}fm_-_signes_a_larret_des_benzodiazepines.pdf">signes rapportés lors de l’arrêt</a>, juin 2015 ; ANSM, <a href="https://ansm.sante.fr/uploads/2025/04/04/ansm-bum-brochure-anxiete-gp.pdf">« Anxiété et médicaments »</a>, avril 2025.</li></ul>
+$("sources").innerHTML = `<p><a href="sources.html#benzodiazepines" target="_blank">Source : RESPADD, © Pr Marc Ansseau, juin 2025</a></p>
 <p>Outil d’aide, non exhaustif. Il ne remplace pas le jugement du professionnel.</p>`;
 })();

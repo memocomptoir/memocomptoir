@@ -87,7 +87,7 @@
 .perfadom .beta{margin:0 0 20px;padding:14px 16px;border:3px solid var(--action);border-radius:14px;background:var(--goutte)}
 .perfadom .beta strong{display:block;font-size:.96rem}
 .perfadom .beta p+p{margin-top:8px}
-@media screen{.perfadom input,.perfadom select{font-size:1rem}}
+@media screen{.perfadom .regles{margin-top:20px}.perfadom input,.perfadom select{font-size:1rem}}
 @media (max-width:859px){.perfadom .vue{grid-template-columns:minmax(0,1fr)}}
 @media print{
   .perfadom{--action:#000;--goutte:#e5e5e5;--fluo:#fff;--sur-fluo:#000;--encre:#000;--doux:#333;--trait:#999;--alerte:#000;font-size:11pt}

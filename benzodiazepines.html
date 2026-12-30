@@ -25,11 +25,17 @@
 <p>Cet outil est à l’essai. Une étoile vaut pour la dose indiquée et ne permet pas de choisir un traitement.</p>
 <p class="retours">Une erreur, une remarque ? Écrivez à <a href="mailto:contact@memocomptoir.fr?subject=Benzodiaz%C3%A9pines%20b%C3%AAta-test">contact@memocomptoir.fr</a>, sans aucune donnée de patient.</p></div>
 
+<fieldset class="choix"><legend>Que voulez-vous faire ?</legend>
+<button type="button" data-mode="etoile" aria-pressed="false"><svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M48 8l8 28 31-3-26 17 17 30-30-19-30 19 17-30L9 33l31 3z"/></svg>Voir les étoiles</button>
+<button type="button" data-mode="patient" aria-pressed="false"><svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8h40l16 16v64H20zM60 8v16h16M34 44h28M34 58h28M34 72h16"/></svg>Fiche patient</button>
+</fieldset>
+<div id="choixEtoile" hidden>
 <h2 class="choisir" id="choisir" tabindex="-1">Choisissez un médicament</h2>
 <div id="liste"></div>
 </div>
-<div id="etoile" class="ecran"></div>
-<div id="patient"></div>
+</div>
+<div id="etoile" class="ecran" hidden></div>
+<div id="patient" hidden></div>
 <noscript><p>Cet outil a besoin de JavaScript.</p></noscript>
 <div class="sources ecran" id="sources"></div>
 </div>

@@ -1,0 +1,37 @@
+{
+ "name": "Écrasables | Mémo Comptoir",
+ "short_name": "Écrasables",
+ "lang": "fr",
+ "id": "/ecrasables.html",
+ "start_url": "ecrasables.html",
+ "scope": "ecrasables.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#7a1f5c",
+ "icons": [
+  {
+   "src": "icones/ecrasables-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/ecrasables-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icones/ecrasables-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/ecrasables-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

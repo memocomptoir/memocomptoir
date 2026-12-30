@@ -25,6 +25,8 @@
   <button role="tab" id="t-entretien" aria-controls="v-entretien" aria-selected="false" tabindex="-1">Entretien de voie centrale</button>
 </div>
 
+<div class="barre"><button type="button" id="nouvelle"><span aria-hidden="true">↺ </span>Nouvelle ordonnance</button><span id="efface" role="status"></span><button type="button" id="annuler" hidden>Annuler</button></div>
+
 <div>
 <div class="vue" id="v-gravite" role="tabpanel" aria-labelledby="t-gravite">
   <form class="saisie" id="ordonnance" onsubmit="return false">
@@ -145,7 +147,7 @@ function rendre() {
   } else h += listeTotal(r.totaux.am);
   if (r.motifsSansP6.length) h += `<p class="info">Pas de Perfadom 6${r.totaux.am[6] ? " au départ" : ""} : ${r.motifsSansP6.join(" ; ")}.</p>`;
   if (autreMode) h += `<p class="info attention">Un autre mode de perfusion est en cours : ce résultat ne vaut que pour la gravité seule. Vérifiez le cumul avec le prestataire.</p>`;
-  h += `<div class="actions"><button type="button" class="secondaire" id="imprimer">Imprimer</button><button type="button" class="secondaire" id="nouvelle">Nouvelle ordonnance</button></div>`;
+  h += `<div class="actions"><button type="button" class="secondaire" id="imprimer">Imprimer</button></div>`;
   h += `<h2>Semaine par semaine</h2><p class="aide">Touchez un jour pour corriger le nombre de perfusions réalisées.</p>`;
 
   let vu = 0;
@@ -180,6 +182,24 @@ function remettreAZero() {
   rendre();
 }
 
+// « Nouvelle ordonnance » vide les deux onglets. La saisie effacée reste récupérable jusqu'à la saisie suivante, en mémoire seulement.
+let efface = null;
+const champs = () => [...document.querySelectorAll(".saisie input, .saisie select")];
+function oublierEfface() { efface = null; $("efface").textContent = ""; $("annuler").hidden = true; }
+function nouvelleOrdonnance() {
+  efface = { champs: champs().map(c => [c.value, c.checked]), corrections, dates };
+  $("v-entretien").querySelector("form").reset();
+  remettreAZero(); proposer();
+  $("efface").textContent = "Saisie effacée."; $("annuler").hidden = false;
+  document.querySelector(".onglets").scrollIntoView();
+}
+function annulerEffacement() {
+  champs().forEach((c, i) => { [c.value, c.checked] = efface.champs[i]; });
+  ({ corrections, dates } = efface);
+  oublierEfface(); rendre(); rendreEntretiens(); $("nouvelle").focus();
+}
+document.addEventListener("input", oublierEfface);
+
 async function copier(b) {
   const code = b.dataset.code;
   let ok = true;
@@ -195,6 +215,7 @@ async function copier(b) {
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (efface && b.matches("#moins, #plus, [data-jour], #prolonger")) oublierEfface();
   if (b.dataset.code) copier(b);
   else if (b.dataset.jour) {
     const j = b.dataset.jour; corrections[j] = ((calendrier()[j] || 0) + 1) % (MAX_PERF_JOUR + 1);
@@ -203,7 +224,8 @@ document.addEventListener("click", e => {
   else if (b.id === "revenir") { corrections = {}; rendre(); }
   else if (b.id === "prolonger") { const n = Math.max(calendrier().length, Math.max(...[...document.querySelectorAll("[data-jour]")].map(x => +x.dataset.jour)) + 1); corrections[n + 6] = 0; rendre(); }
   else if (b.id === "imprimer") window.print();
-  else if (b.id === "nouvelle") { remettreAZero(); scrollTo(0, 0); }
+  else if (b.id === "nouvelle") nouvelleOrdonnance();
+  else if (b.id === "annuler") annulerEffacement();
   else if (b.id === "versEntretien") {
     document.querySelector(`input[name="typeVoie"][value="${$("voie").value}"]`).checked = true;
     $("derniere").value = $("resultat").dataset.derniere; proposer(); ouvrir("entretien"); scrollTo(0, 0);

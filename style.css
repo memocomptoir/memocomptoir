@@ -24,7 +24,7 @@ header{padding-top:20px;padding-bottom:20px}
 
 h1{margin:20px 0 28px;font-size:clamp(1.52rem,4vw,2.2rem);line-height:1.12;text-wrap:balance}
 h2{margin:36px 0 8px;font-size:1.12rem;line-height:1.25}
-p,ul{margin:0 0 14px;max-width:38em}
+p,ul{margin:0 0 14px}
 ul{padding-left:1.2em}
 li{margin-bottom:6px}
 
@@ -54,7 +54,7 @@ li{margin-bottom:6px}
 .outils{margin-top:22px}
 
 /* Page « Créer un raccourci » */
-ol{margin:0 0 18px;padding-left:1.4em;max-width:38em}
+ol{margin:0 0 18px;padding-left:1.4em}
 ol li{margin-bottom:8px}
 .raccourcis{list-style:none;padding:0;display:grid;gap:10px}
 .raccourcis a{display:flex;align-items:center;gap:14px;font-weight:700}
@@ -63,7 +63,7 @@ ol li{margin-bottom:8px}
 
 /* Dates de mise à jour des outils */
 .maj,.perfadom .maj{margin:-6px 0 18px;font-size:.8125rem;color:var(--gris)}
-.majs{width:100%;max-width:44em;margin:0 0 24px;border-collapse:collapse;font-size:.85rem;line-height:1.35}
+.majs{width:100%;margin:0 0 24px;border-collapse:collapse;font-size:.85rem;line-height:1.35}
 .majs th,.majs td{padding:10px 8px;border-bottom:2px solid #c9c9c9;text-align:left;vertical-align:top}
 .majs thead th{border-color:var(--trait)}
 @media (max-width:480px){.majs{font-size:.8125rem}.majs th,.majs td{padding:10px 4px}}
@@ -83,6 +83,8 @@ footer a[aria-current]{font-weight:700;text-decoration:none}
 /* Impression : A4 noir et blanc, sans menus ni boutons */
 @page{size:A4;margin:15mm}
 @media print{
+  p,ul,ol{max-width:38em}
+  .majs{max-width:44em}
   body{display:block;font-size:12pt;color:#000}
   header,main,footer{max-width:none;padding:0}
   footer,.retour,.intro{display:none}

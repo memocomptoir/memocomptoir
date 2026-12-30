@@ -66,7 +66,7 @@ function montrer(m) {
   $("ouvrir").onclick = () => { fiche(m); aller("patient"); const t = $("patient").querySelector("h2"); t.focus({ preventScroll: true }); t.scrollIntoView(); };
 }
 
-// ─── Fiche patient : les paliers sont écrits par le professionnel, l'outil ne calcule rien ───
+// ─── Fiche patient. Le calcul des doses est à part, dans benzodiazepines-calcul.js ───
 function fiche(m) {
   const nom = m => m.b.length === 1 ? `${m.b[0]} (${m.n.toLowerCase()})` : m.n;
   const ligne = i => `<tr>${[["Du", "c1"], ["Au", "c1"], ["Dose à prendre", "c3"], ["Mon ressenti", ""]].map(([t]) => `<td data-t="${t === "Dose à prendre" ? "Dose" : t === "Mon ressenti" ? "Ressenti" : t}">${t === "Dose à prendre" ? `<textarea rows="1" data-c="${t}" aria-label="${t}, palier ${i + 1}"></textarea>` : `<input data-c="${t}" aria-label="${t}, palier ${i + 1}" autocomplete="off">`}</td>`).join("")}</tr>`;
@@ -78,7 +78,7 @@ function fiche(m) {
 <p><label for="fDebut">Début de la première étape</label><input id="fDebut" type="date"></p>
 <p><label for="fDuree">Durée de chaque étape</label><select id="fDuree"><option value="">À écrire à la main</option>${[1, 2, 3, 4].map(n => `<option value="${n}">${n} semaine${n > 1 ? "s" : ""}</option>`).join("")}</select></p>
 </div>
-<p class="aide">Les dates se remplissent seules. Les doses s’écrivent dans le tableau, selon la décision du prescripteur : l’outil ne les calcule pas.</p>
+<p class="aide">Les dates se remplissent seules. Les doses s’écrivent dans le tableau, ou se proposent par calcul : le prescripteur décide.</p>
 <p id="fEfface" role="status"></p><div id="fAvis"></div>
 <details><summary>Repère de réduction retenu</summary>
 <p><a href="https://www.omedit-grand-est.ars.sante.fr/media/128881/download">OMéDIT Grand Est, septembre 2024</a> : un quart de la posologie toutes les 2 à 4 semaines, avec des étapes d’au moins 2 semaines. Le prescripteur décide. <a href="sources.html#benzodiazepines" target="_blank">Notre choix et l’autre repère publié</a></p></details>
@@ -103,7 +103,7 @@ function fiche(m) {
     $("oPoso").hidden = !$("fPoso").value.trim(); $("oPoso").textContent = `Posologie actuelle : ${$("fPoso").value.trim()}`;
     $("fAvis").innerHTML = x && x.e ? `<p class="avis"><b>${esc(x.n)} : traitement possible d’une épilepsie.</b> Vérifiez l’indication. Cette fiche ne convient pas à un traitement antiépileptique.</p>` : "";
   };
-  const dates = () => {                       // dates seulement : aucune dose n'est calculée
+  const dates = () => {                       // dates seulement
     const d = $("fDebut").value, n = +$("fDuree").value; if (!d || !n) return;
     const [a, mo, j] = d.split("-").map(Number), jour = i => new Date(a, mo - 1, j + i).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit" });
     $("patient").querySelectorAll(".feuille tbody tr").forEach((tr, i) => {

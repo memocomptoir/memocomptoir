@@ -69,7 +69,7 @@ function montrer(m) {
 // ─── Fiche patient : les paliers sont écrits par le professionnel, l'outil ne calcule rien ───
 function fiche(m) {
   const nom = m => m.b.length === 1 ? `${m.b[0]} (${m.n.toLowerCase()})` : m.n;
-  const ligne = i => `<tr>${[["Du", "c1"], ["Au", "c1"], ["Dose à prendre", "c3"], ["Mon ressenti", ""]].map(([t]) => `<td data-t="${t === "Dose à prendre" ? "Dose" : t === "Mon ressenti" ? "Ressenti" : t}"><input data-c="${t}" aria-label="${t}, palier ${i + 1}" autocomplete="off"></td>`).join("")}</tr>`;
+  const ligne = i => `<tr>${[["Du", "c1"], ["Au", "c1"], ["Dose à prendre", "c3"], ["Mon ressenti", ""]].map(([t]) => `<td data-t="${t === "Dose à prendre" ? "Dose" : t === "Mon ressenti" ? "Ressenti" : t}">${t === "Dose à prendre" ? `<textarea rows="1" data-c="${t}" aria-label="${t}, palier ${i + 1}"></textarea>` : `<input data-c="${t}" aria-label="${t}, palier ${i + 1}" autocomplete="off">`}</td>`).join("")}</tr>`;
   $("patient").innerHTML = `<div class="ecran"><h2 class="titre" tabindex="-1">Fiche patient</h2>
 <p>Remplissez les champs utiles, ou imprimez la fiche vide pour l’écrire à la main. Rien n’est enregistré ni envoyé.</p>
 <div class="champs">
@@ -80,10 +80,8 @@ function fiche(m) {
 </div>
 <p class="aide">Les dates se remplissent seules. Les doses s’écrivent dans le tableau, selon la décision du prescripteur : l’outil ne les calcule pas.</p>
 <p id="fEfface" role="status"></p><div id="fAvis"></div>
-<details><summary>Repères de réduction publiés</summary><ul>
-<li><a href="https://www.omedit-grand-est.ars.sante.fr/media/128881/download">OMéDIT Grand Est, septembre 2024</a> : un quart de la posologie toutes les 2 à 4 semaines, avec des étapes d’au moins 2 semaines.</li>
-<li><a href="${HAS}fiche_memo_rapport_elaboration_arret_benzodiazepines__2015_06_17.pdf">HAS, rapport de juin 2015</a> : arrêt sur 4 à 10 semaines le plus souvent. Il cite aussi une recommandation britannique : 5 à 10 % toutes les 1 à 2 semaines, ou un huitième toutes les 2 semaines.</li></ul>
-<p>Ces repères diffèrent : le prescripteur choisit.</p></details>
+<details><summary>Repère de réduction retenu</summary>
+<p><a href="https://www.omedit-grand-est.ars.sante.fr/media/128881/download">OMéDIT Grand Est, septembre 2024</a> : un quart de la posologie toutes les 2 à 4 semaines, avec des étapes d’au moins 2 semaines. Le prescripteur décide. <a href="sources.html#benzodiazepines" target="_blank">Notre choix et l’autre repère publié</a></p></details>
 <p>Deux documents plus complets existent : le <a href="${HAS}fm_has_-_calendrier_de_suivi.pdf">calendrier de suivi de la HAS</a> (juin 2015) et l’<a href="https://www.omedit-grand-est.ars.sante.fr/media/136531/download">ordonnance de déprescription de l’OMéDIT Grand Est</a> (septembre 2024).</p>
 <div class="actions"><button type="button" class="noir" id="impFiche">Imprimer la fiche</button><button type="button" id="vider">Vider la fiche</button></div></div>
 <section class="feuille"><h2>J’arrête progressivement mon médicament</h2>
@@ -115,12 +113,18 @@ function fiche(m) {
   $("fPoso").oninput = () => { $("fEfface").textContent = ""; maj(); };
   $("fMed").onchange = () => {                // une posologie ou une dose ne doit jamais passer d'un médicament (ou dosage) à l'autre
     const L = [$("fPoso"), ...$("patient").querySelectorAll('[data-c="Dose à prendre"], [data-c="Mon ressenti"]')], plein = L.some(i => i.value);
-    L.forEach(i => { i.value = ""; });
+    L.forEach(i => { i.value = ""; if (i.rows) i.rows = 1; });
     $("fEfface").textContent = plein ? "Médicament changé : la posologie, les doses et le ressenti ont été effacés." : ""; maj();
   }; $("fDebut").onchange = $("fDuree").onchange = dates; maj();
+  $("patient").querySelectorAll("textarea").forEach(z => { z.oninput = () => { z.rows = z.value.split("\n").length; }; });   // une prise par ligne
   $("impFiche").onclick = () => window.print();
   $("vider").onclick = () => { fiche(null); $("fMed").focus(); };
 }
+// Beaucoup de prises écrites : lignes resserrées à l'impression, pour rester sur une page
+window.addEventListener("beforeprint", () => {
+  const f = document.querySelector(".feuille"); if (!f) return;
+  f.classList.toggle("dense", [...f.querySelectorAll("textarea")].reduce((n, z) => n + Math.max(2, z.value.split("\n").length), 0) > 21);
+});
 // ─── Choix en haut : les étoiles ou la fiche. La partie affichée est celle qui s'imprime ───
 function aller(mode) {
   document.querySelectorAll(".choix button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));

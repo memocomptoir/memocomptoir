@@ -10,10 +10,18 @@
 <link rel="manifest" href="cytochromes.webmanifest?v=2">
 <meta name="apple-mobile-web-app-title" content="Cytochromes">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="entree.css">
 <link rel="stylesheet" href="cytochromes.css">
 <meta name="robots" content="noindex">
 </head>
 <body>
+<dialog class="entree" id="entree" aria-labelledby="entree-titre">
+  <h2 id="entree-titre" tabindex="-1" autofocus>Site réservé aux professionnels de santé</h2>
+  <p>Ces outils sont destinés aux professionnels de santé (pharmaciens, préparateurs en officine, médecins, infirmiers) et aux étudiants. Ils ne remplacent pas un conseil médical ou pharmaceutique.</p>
+  <button type="button" id="entree-oui">Je confirme être professionnel de santé ou étudiant</button>
+  <a href="patient.html">Je suis un patient</a>
+</dialog>
+<script src="entree.js"></script>
 <header><a class="marque" href="index.html"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M10 4h20l8 8v24H10z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M17 18h14M17 26h9" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M2 41h44" stroke="#111" stroke-width="6"/></svg>Mémo Comptoir</a></header>
 <main>
 <div class="cyto">

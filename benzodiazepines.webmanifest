@@ -1,0 +1,37 @@
+{
+ "name": "Benzo | Mémo Comptoir",
+ "short_name": "Benzo",
+ "lang": "fr",
+ "id": "/benzodiazepines.html",
+ "start_url": "benzodiazepines.html",
+ "scope": "benzodiazepines.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#8a2f1b",
+ "icons": [
+  {
+   "src": "icones/benzodiazepines-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/benzodiazepines-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icones/benzodiazepines-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/benzodiazepines-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

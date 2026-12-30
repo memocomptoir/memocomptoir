@@ -1,0 +1,37 @@
+{
+ "name": "Perfadom | Mémo Comptoir",
+ "short_name": "Perfadom",
+ "lang": "fr",
+ "id": "/perfadom.html",
+ "start_url": "perfadom.html",
+ "scope": "perfadom.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#134f91",
+ "icons": [
+  {
+   "src": "icones/perfadom-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/perfadom-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icones/perfadom-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icones/perfadom-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

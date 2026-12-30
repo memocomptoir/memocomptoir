@@ -90,5 +90,5 @@
   .perfadom .total li{padding:5px 0}
   .perfadom .code{min-height:0}
   .perfadom .pied{margin-top:8px}
-  .perfadom .saisie{display:none!important}
+  .perfadom .saisie,.perfadom .retours{display:none!important}
 }

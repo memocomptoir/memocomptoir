@@ -31,6 +31,7 @@ li{margin-bottom:6px}
 .outil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1;padding:16px;background:var(--fond);border:4px solid var(--fonce);border-radius:28px;text-align:center;text-decoration:none}
 .outil svg{width:46%;height:auto;margin-bottom:12px;color:var(--fonce)}
 .outil strong{font-size:clamp(1.5rem,2.9vw,2rem);line-height:1.15}
+.badge{margin-top:8px;padding:2px 14px;background:var(--fonce);color:#fff;border-radius:99px;font-size:1rem}
 .outil:hover,.outil:active{background:var(--fonce);color:#fff}
 .outil:hover svg,.outil:active svg{color:#fff}
 

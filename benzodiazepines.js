@@ -66,7 +66,7 @@ function montrer(m) {
   $("ouvrir").onclick = () => { fiche(m); aller("patient"); const t = $("patient").querySelector("h2"); t.focus({ preventScroll: true }); t.scrollIntoView(); };
 }
 
-// ─── Fiche patient. Le calcul des doses est à part, dans benzodiazepines-calcul.js ───
+// ─── Fiche patient. Les doses sont écrites par le professionnel : aucun calcul de dose ───
 function fiche(m) {
   const nom = m => m.b.length === 1 ? `${m.b[0]} (${m.n.toLowerCase()})` : m.n;
   const ligne = i => `<tr>${[["Du", "c1"], ["Au", "c1"], ["Dose à prendre", "c3"], ["Mon ressenti", ""]].map(([t]) => `<td data-t="${t === "Dose à prendre" ? "Dose" : t === "Mon ressenti" ? "Ressenti" : t}">${t === "Dose à prendre" ? `<textarea rows="1" data-c="${t}" aria-label="${t}, palier ${i + 1}"></textarea>` : `<input data-c="${t}" aria-label="${t}, palier ${i + 1}" autocomplete="off">`}</td>`).join("")}</tr>`;
@@ -78,10 +78,12 @@ function fiche(m) {
 <p><label for="fDebut">Début de la première étape</label><input id="fDebut" type="date"></p>
 <p><label for="fDuree">Durée de chaque étape</label><select id="fDuree"><option value="">À écrire à la main</option>${[1, 2, 3, 4].map(n => `<option value="${n}">${n} semaine${n > 1 ? "s" : ""}</option>`).join("")}</select></p>
 </div>
-<p class="aide">Les dates se remplissent seules. Les doses s’écrivent dans le tableau, ou se proposent par calcul : le prescripteur décide.</p>
+<p class="aide">Les dates se remplissent seules. Les doses s’écrivent dans le tableau, une prise par ligne, selon la décision du prescripteur.</p>
 <p id="fEfface" role="status"></p><div id="fAvis"></div>
-<details><summary>Repère de réduction retenu</summary>
-<p><a href="https://www.omedit-grand-est.ars.sante.fr/media/128881/download">OMéDIT Grand Est, septembre 2024</a> : un quart de la posologie toutes les 2 à 4 semaines, avec des étapes d’au moins 2 semaines. Le prescripteur décide. <a href="sources.html#benzodiazepines" target="_blank">Notre choix et l’autre repère publié</a></p></details>
+<div class="principes"><h3>Principes de réduction</h3>
+<ul><li><b><a href="https://www.omedit-grand-est.ars.sante.fr/media/128881/download">OMéDIT Grand Est</a></b> (septembre 2024) : réduire d’un quart de la posologie toutes les 2 à 4 semaines. Étapes d’au moins 2 semaines, plus longues à la fin si besoin. Arrêt sur 8 à 12 semaines, parfois plus.</li>
+<li><b><a href="https://www.nice.org.uk/guidance/ng215">NICE, guide NG215</a></b> (Royaume-Uni) : réduire lentement, par étapes, en proportion de la dose en cours. Baisses de plus en plus petites quand la dose diminue. Rythme accepté par le patient et adapté à sa réaction.</li></ul>
+<p>L’outil ne calcule pas les doses. <a href="sources.html#benzodiazepines" target="_blank">Détail des sources</a></p></div>
 <p>Deux documents plus complets existent : le <a href="${HAS}fm_has_-_calendrier_de_suivi.pdf">calendrier de suivi de la HAS</a> (juin 2015) et l’<a href="https://www.omedit-grand-est.ars.sante.fr/media/136531/download">ordonnance de déprescription de l’OMéDIT Grand Est</a> (septembre 2024).</p>
 <div class="actions"><button type="button" class="noir" id="impFiche">Imprimer la fiche</button><button type="button" id="vider">Vider la fiche</button></div></div>
 <section class="feuille"><h2>J’arrête progressivement mon médicament</h2>

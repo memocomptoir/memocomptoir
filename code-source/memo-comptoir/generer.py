@@ -149,11 +149,16 @@ FENETRE = """<dialog class="entree" id="entree" aria-labelledby="entree-titre">
 """
 for f in ("entree.js", "entree.css"):
     shutil.copyfile(Path(__file__).parent / "entree" / f, SITE / f)
+for f in ("sombre.js", "sombre.css"):  # version sombre : Auto / Jour / Nuit
+    shutil.copyfile(Path(__file__).parent / "sombre" / f, SITE / f)
 
 def page(fichier, titre, corps, description, base="", tete=""):
     garde = fichier == "index.html" or fichier in {o[0] for o in OUTILS}
     if garde:
         tete = '\n<link rel="stylesheet" href="entree.css">' + tete
+    for f, _, c, p, *_ in OUTILS:  # pictogramme de l'outil devant son nom
+        if f == fichier and "<h1>" in corps and f not in ATTENTE:
+            corps = corps.replace("<h1>", f'<h1 class="avec-logo"><span class="logo {c}">{p}</span>', 1)
     nav = "\n    ".join(
         f'<a href="{base}{f}"{" aria-current=page" if f == fichier else ""}>{n}</a>' for f, n in INFOS)
     (SITE / fichier).write_text(f"""<!DOCTYPE html>
@@ -165,6 +170,8 @@ def page(fichier, titre, corps, description, base="", tete=""):
 <meta name="description" content="{description}">
 <link rel="icon" href="{base}icone.svg" type="image/svg+xml">
 {raccourci(fichier, base)}<link rel="stylesheet" href="{base}style.css">{tete}
+<link rel="stylesheet" id="sombre" href="{base}sombre.css" media="screen and (prefers-color-scheme: dark)">
+<script src="{base}sombre.js"></script>
 </head>
 <body>
 {FENETRE if garde else ""}<header><a class="marque" href="{base or ''}index.html">{LOGO}Mémo Comptoir</a></header>
@@ -420,6 +427,7 @@ page("mentions-legales.html", "Mentions légales et confidentialité | Mémo Com
 <li>Ce que vous saisissez dans un outil reste dans votre navigateur : rien n’est enregistré ni envoyé.</li>
 <li>Il ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</li>
 <li>Votre réponse à la fenêtre d’entrée (« Je confirme être professionnel de santé ou étudiant ») est gardée dans votre navigateur jusqu’à la fermeture de l’onglet, pour ne pas la redemander à chaque page. Elle n’est jamais envoyée.</li>
+<li>Si vous choisissez « Jour » ou « Nuit » en haut de page, ce choix est gardé dans votre navigateur, jusqu’à ce que vous reveniez sur « Auto » ou effaciez les données du site. Il n’est jamais envoyé.</li>
 <li>Il ne charge aucun contenu depuis un autre site.</li>
 <li>L’hébergeur, GitHub, enregistre et conserve l’adresse IP des visiteurs pour des raisons de sécurité (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">source</a>, en anglais). GitHub est une société américaine : voir sa <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">politique de confidentialité</a>.</li>
 </ul>
@@ -458,7 +466,7 @@ page("raccourcis.html", "Créer un raccourci | Mémo Comptoir", f"""
 <li>Touchez <strong>Ajouter à l’écran d’accueil</strong>, <strong>Installer</strong> ou <strong>Créer un raccourci</strong>, selon votre téléphone.</li>
 <li>Confirmez.</li>
 </ol>
-<p>Recommencez pour chaque outil. Pour enlever une icône, supprimez-la comme une autre : rien n’est perdu, le site ne conserve aucune donnée.</p>
+<p>Recommencez pour chaque outil. Pour enlever une icône, supprimez-la comme une autre : rien n’est perdu, le site n’enregistre rien de ce que vous saisissez.</p>
 <p class="maj">Les noms des menus peuvent changer avec la version du téléphone. Aide officielle : <a href="https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios">Apple</a>, <a href="https://support.google.com/chrome/answer/15085120?hl=fr&amp;co=GENIE.Platform%3DAndroid">Google Chrome</a>.</p>
 """, "Créer une icône pour chaque outil de Mémo Comptoir sur l’écran d’accueil d’un iPhone ou d’un téléphone Android.")
 

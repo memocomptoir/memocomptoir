@@ -29,6 +29,7 @@ Outils d'aide, non exhaustifs, fournis sans garantie. Ils ne remplacent pas le j
 | `code-source/memo-comptoir/icones/` | icônes des raccourcis sur téléphone |
 | `code-source/memo-comptoir/site/` | style commun, icône et police, à modifier à la main |
 | `code-source/memo-comptoir/entree/` | fenêtre d'entrée réservant le site aux professionnels de santé et aux étudiants |
+| `code-source/memo-comptoir/sombre/` | version sombre du site |
 | `code-source/memo-comptoir/perfadom/` | outil Perfadom : moteur de calcul, page et tests |
 | `code-source/benzodiazepines/` | outil Benzodiazépines : notes, page et script de fabrication des données |
 | `code-source/cytochromes/` | outil Cytochromes : lecture de la carte, page et script de fabrication des données |

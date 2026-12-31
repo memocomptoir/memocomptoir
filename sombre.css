@@ -1,0 +1,67 @@
+/* Version sombre, à l'écran seulement : l'impression reste en noir sur blanc.
+   Chargée en dernier. sombre.js change son attribut media quand le bouton est utilisé. */
+:root{color-scheme:dark;--encre:#f2f2f2;--gris:#c4c4c4;--trait:#f2f2f2;--page:#151515;--bloc:#262626}
+.bleu{--fond:#13293f;--fonce:#8fc1f5}
+.ambre{--fond:#33270c;--fonce:#f0c263}
+.vert{--fond:#102e28;--fonce:#72d3c0}
+.brique{--fond:#3a1f17;--fonce:#f4a791}
+.prune,.ecras{--fond:#361c2d;--fonce:#eda6d0}
+.violet,.cyto{--fond:#281f3e;--fonce:#c5adf6}
+body{background:var(--page)}
+
+/* Traits, contours de sélection et logo */
+a:focus-visible,.bz :is(button,input,select,h2,summary):focus-visible,.cons :is(button,input,h2):focus-visible,.cyto :is(button,input,h2):focus-visible,.ecras :is(button,input,summary):focus-visible,.entree button:focus-visible{outline-color:var(--encre)}
+.marque svg path{stroke:var(--encre)}
+.marque svg path:first-child{fill:var(--page)}
+.majs th,.majs td,.bz .notes th,.bz .notes td{border-bottom-color:#555}
+.ecras .produits li,.cons .corr li{border-top-color:#555}
+.bz .sources,.cyto .source,.ecras .rappel{border-top-color:var(--trait)}
+
+/* Aplats clairs : le texte posé dessus devient noir */
+.badge,.outil:hover,.outil:active,.outil:hover svg,.outil:active svg,
+.bz button:hover,.bz button[aria-pressed=true],.bz .choix button:is(:hover,[aria-pressed=true]) svg,
+.cons .choix button[aria-pressed=true],.cons .choix button[aria-pressed=true] svg,.cons .filtre button[aria-pressed=true],.cons .niv.m,
+.cyto .recherche button[aria-pressed=true],.cyto .recherche button[aria-pressed=true] svg,
+.ecras .filtres button[aria-pressed=true]{color:#111}
+.bientot{background:var(--page);color:var(--fonce)}
+.outil:is(:hover,:active) .badge{background:#111;color:#fff}
+.retour,.bz button.noir,.cons .actions .noir,.cyto .actions .noir,.entree button,.version{background:#f2f2f2;border-color:#f2f2f2;color:#111}
+.retour:hover,.bz button.noir:hover,.entree button:hover{background:#d0d0d0}
+
+/* Champs, boutons et listes */
+.bz button:not(.noir,:hover,[aria-pressed=true]),.bz select,.bz .champs :is(input,select),
+.cons input,.cons :is(.choix,.filtre) button:not([aria-pressed=true]),.cons .actions button:not(.noir),.cons .liste button,.cons .case.nr,
+.cyto input,.cyto :is(.choix,.voies) button:not([aria-pressed=true]),.cyto .actions button:not(.noir),.cyto .liste button,.cyto .case.nr,
+.ecras input,.ecras .filtres button:not([aria-pressed=true]),.ecras .plus{background:var(--page);color:var(--encre)}
+.cons input,.cons .liste button,.cons .actions button,.cyto input,.cyto .liste button,.cyto .actions button,.ecras input,.ecras .plus,.cons .niv:not(.m){border-color:var(--encre)}
+.cons .liste button:hover,.cyto .liste button:hover{background:var(--fond)}
+:is(.cons,.cyto) .liste .vide,:is(.cons,.cyto) .case.nr,.ecras .sans{border-color:#9a9a9a}
+:is(.bz,.cons,.cyto) .avis,.ecras .autre{background:var(--bloc);border-left-color:var(--encre)}
+.cons .rcp mark{background:var(--fonce);color:#111}
+
+/* Écrasables : même sens des couleurs, teintes adaptées */
+.ecras .oui{--c:#74d6a0;--f:#12301f}
+.ecras .non{--c:#ff9d95;--f:#401a18}
+.ecras .mi{--c:#f0c263;--f:#33270c}
+.ecras .nr{--c:#b5b5b5;--f:#262626}
+
+/* Étoile des benzodiazépines */
+.bz .carte svg text{fill:var(--encre)}
+.bz .carte svg polygon{fill:var(--page);stroke:#8a8a8a}
+.bz .carte svg polygon:nth-of-type(even){fill:var(--bloc)}
+.bz .carte svg .encre{fill:var(--fonce);stroke:var(--fonce)}
+
+/* La fiche patient reste une feuille blanche : c'est ce qui sortira de l'imprimante */
+.bz .feuille{color-scheme:light;--encre:#111;--gris:#4a4a4a;background:#fff;color:#000}
+
+.perfadom{--fond:#151515;--papier:#151515;--encre:#f2f2f2;--doux:#c4c4c4;--trait:#74879a;--action:#8fc1f5;--sur-action:#111;--goutte:#13293f;--fluo:#13293f;--sur-fluo:#b9d9fa;--alerte:#ffb08a}
+
+.entree{border-color:var(--encre);background:var(--page);color:var(--encre)}
+.entree::backdrop{background:#151515}
+.entree a{border-color:var(--encre);background:var(--page);color:var(--encre)}
+.entree a:hover{background:var(--bloc)}
+
+::placeholder{color:#b0b0b0;opacity:1}
+.feuille ::placeholder{color:#6a6a6a}
+
+.apparence button[aria-pressed=true]{background:#f2f2f2;color:#111}

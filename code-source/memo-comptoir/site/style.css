@@ -95,3 +95,20 @@ footer a[aria-current]{font-weight:700;text-decoration:none}
   .outil svg,.carre svg{color:#000}
   main a[href^="http"]::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
 }
+
+/* Boutons Auto / Jour / Nuit, en haut de page */
+@media screen{body>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}}
+.apparence{display:flex;border:2px solid var(--encre);border-radius:14px;overflow:hidden}
+.apparence button{min-width:44px;min-height:44px;padding:0 7px;border:0;background:none;color:inherit;font:700 .8125rem Atkinson,Verdana,sans-serif;cursor:pointer}
+.apparence button[aria-pressed=true]{background:#111;color:#fff}
+.apparence button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+@media screen and (max-width:420px){.marque{gap:8px;font-size:1.05rem}.marque svg{width:36px;height:36px}}
+@media print{.apparence{display:none}}
+
+/* Pictogramme de l'outil devant son nom, à l'écran seulement */
+.logo{display:none}
+@media screen{
+  h1.avec-logo{display:flex;align-items:center;gap:12px}
+  .logo{flex:none;display:grid;place-items:center;width:52px;height:52px;background:var(--fond);border:3px solid var(--fonce);border-radius:14px;color:var(--fonce)}
+  .logo svg{width:36px;height:36px}
+}

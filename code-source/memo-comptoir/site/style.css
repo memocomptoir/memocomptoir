@@ -34,8 +34,7 @@ li{margin-bottom:6px}
 .outil{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:156px;height:156px;padding:6px;background:var(--fond);border:3px solid var(--fonce);border-radius:20px;text-align:center;text-decoration:none;font-size:.8125rem;line-height:1.25}
 .outil svg{width:60px;height:60px;margin-bottom:4px;color:var(--fonce)}
 .outil strong{font-size:1rem;line-height:1.2}
-.badge{margin-top:3px;padding:1px 9px;background:var(--fonce);color:#fff;border-radius:99px;font-size:.75rem}
-.bientot{background:#fff;color:var(--fonce);box-shadow:inset 0 0 0 1.5px var(--fonce)}
+.badge{margin-top:3px;padding:1px 9px;background:#fff;color:var(--fonce);box-shadow:inset 0 0 0 1.5px var(--fonce);border-radius:99px;font-size:.75rem}
 .outil:hover,.outil:active{background:var(--fonce);color:#fff}
 .outil:hover svg,.outil:active svg{color:#fff}
 
@@ -96,12 +95,20 @@ footer a[aria-current]{font-weight:700;text-decoration:none}
   main a[href^="http"]::after{content:" (" attr(href) ")";overflow-wrap:anywhere}
 }
 
-/* Boutons Auto / Jour / Nuit, en haut de page */
+/* Apparence, en haut de page : soleil, curseur (auto au milieu), lune */
 @media screen{body>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}}
-.apparence{display:flex;border:2px solid var(--encre);border-radius:14px;overflow:hidden}
-.apparence button{min-width:44px;min-height:44px;padding:0 7px;border:0;background:none;color:inherit;font:700 .8125rem Atkinson,Verdana,sans-serif;cursor:pointer}
-.apparence button[aria-pressed=true]{background:#111;color:#fff}
-.apparence button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.apparence{display:flex;align-items:center}
+.apparence button{display:grid;place-items:center;width:36px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--gris);cursor:pointer}
+.apparence button[value=auto]{width:48px}
+.apparence svg{width:22px;height:22px}
+.apparence button[aria-pressed=true]{color:var(--encre)}
+.apparence button[aria-pressed=true] svg{fill:currentColor}
+.curseur{width:44px;height:22px;padding:3px;border-radius:99px;background:var(--gris)}
+.curseur::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#fff;transform:translateX(11px);transition:transform .15s}
+[data-choix=jour] .curseur::before{transform:none}
+[data-choix=nuit] .curseur::before{transform:translateX(22px)}
+.apparence button:focus-visible{outline:3px solid var(--encre);outline-offset:-1px}
+@media (prefers-reduced-motion:reduce){.curseur::before{transition:none}}
 @media screen and (max-width:420px){.marque{gap:8px;font-size:1.05rem}.marque svg{width:36px;height:36px}}
 @media print{.apparence{display:none}}
 

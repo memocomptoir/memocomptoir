@@ -188,7 +188,7 @@ def page(fichier, titre, corps, description, base="", tete=""):
 """, encoding="utf-8")
 
 boutons = "\n".join(
-    f'  <li><a class="outil {c}" href="{f}">{p}<strong>{n}</strong><span>{s}</span>{'<b class=badge>Bêta-test</b>' if f in BETA else '<b class="badge bientot">Bientôt</b>'}</a></li>'
+    f'  <li><a class="outil {c}" href="{f}">{p}<strong>{n}</strong><span>{s}</span>{'<b class=badge>Bêta-test</b>' if f in BETA else '<b class=badge>Bientôt</b>'}</a></li>'
     for f, n, c, p, s, _ in sorted(OUTILS, key=lambda o: o[0] in ATTENTE))  # outils ouverts d'abord
 page("index.html", "Mémo Comptoir : outils gratuits pour l’officine", f"""
 <h1>Des outils gratuits pour l’équipe officinale</h1>
@@ -427,7 +427,7 @@ page("mentions-legales.html", "Mentions légales et confidentialité | Mémo Com
 <li>Ce que vous saisissez dans un outil reste dans votre navigateur : rien n’est enregistré ni envoyé.</li>
 <li>Il ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</li>
 <li>Votre réponse à la fenêtre d’entrée (« Je confirme être professionnel de santé ou étudiant ») est gardée dans votre navigateur jusqu’à la fermeture de l’onglet, pour ne pas la redemander à chaque page. Elle n’est jamais envoyée.</li>
-<li>Si vous choisissez « Jour » ou « Nuit » en haut de page, ce choix est gardé dans votre navigateur, jusqu’à ce que vous reveniez sur « Auto » ou effaciez les données du site. Il n’est jamais envoyé.</li>
+<li>Si vous choisissez le mode jour (soleil) ou le mode nuit (lune) en haut de page, ce choix est gardé dans votre navigateur, jusqu’à ce que vous reveniez au mode automatique (curseur au milieu) ou effaciez les données du site. Il n’est jamais envoyé.</li>
 <li>Il ne charge aucun contenu depuis un autre site.</li>
 <li>L’hébergeur, GitHub, enregistre et conserve l’adresse IP des visiteurs pour des raisons de sécurité (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">source</a>, en anglais). GitHub est une société américaine : voir sa <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">politique de confidentialité</a>.</li>
 </ul>

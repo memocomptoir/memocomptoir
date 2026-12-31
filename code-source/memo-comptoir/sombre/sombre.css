@@ -18,13 +18,12 @@ a:focus-visible,.bz :is(button,input,select,h2,summary):focus-visible,.cons :is(
 .bz .sources,.cyto .source,.ecras .rappel{border-top-color:var(--trait)}
 
 /* Aplats clairs : le texte posé dessus devient noir */
-.badge,.outil:hover,.outil:active,.outil:hover svg,.outil:active svg,
+.outil:hover,.outil:active,.outil:hover svg,.outil:active svg,
 .bz button:hover,.bz button[aria-pressed=true],.bz .choix button:is(:hover,[aria-pressed=true]) svg,
 .cons .choix button[aria-pressed=true],.cons .choix button[aria-pressed=true] svg,.cons .filtre button[aria-pressed=true],.cons .niv.m,
 .cyto .recherche button[aria-pressed=true],.cyto .recherche button[aria-pressed=true] svg,
 .ecras .filtres button[aria-pressed=true]{color:#111}
-.bientot{background:var(--page);color:var(--fonce)}
-.outil:is(:hover,:active) .badge{background:#111;color:#fff}
+.badge{background:var(--page)}
 .retour,.bz button.noir,.cons .actions .noir,.cyto .actions .noir,.entree button,.version{background:#f2f2f2;border-color:#f2f2f2;color:#111}
 .retour:hover,.bz button.noir:hover,.entree button:hover{background:#d0d0d0}
 
@@ -64,4 +63,4 @@ a:focus-visible,.bz :is(button,input,select,h2,summary):focus-visible,.cons :is(
 ::placeholder{color:#b0b0b0;opacity:1}
 .feuille ::placeholder{color:#6a6a6a}
 
-.apparence button[aria-pressed=true]{background:#f2f2f2;color:#111}
+.curseur::before{background:#111}

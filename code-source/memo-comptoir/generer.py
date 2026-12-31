@@ -67,7 +67,7 @@ BETA = {"perfadom.html", "conservation.html", "benzodiazepines.html", "cytochrom
 # Dates affichées sous le titre de chaque outil en ligne et dans « Sources et mises à jour ».
 # À changer à la main : outil = dernière modification publiée ; sources = dernière relecture des documents.
 DATES = {
-    "perfadom.html": {"outil": "30/12/2026", "sources": "30/12/2026", "reserve": "sauf le texte de la LPP en vigueur"},
+    "perfadom.html": {"outil": "31/12/2026", "sources": "31/12/2026", "reserve": "sauf le texte de la LPP sur Légifrance"},
     "conservation.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
     "benzodiazepines.html": {"outil": "31/12/2026", "sources": "30/12/2026"},
     "cytochromes.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
@@ -375,11 +375,11 @@ page("sources.html", "Sources et mises à jour | Mémo Comptoir", f"""
 </table>
 <p>{etat()} Les sources d’un outil en construction sont celles étudiées pour le préparer.</p>
 <h2 id="perfadom">Perfadom</h2>
-<p>Les extraits de la LPP cités datent de mai 2019. Ils n’ont pas encore été comparés au texte en vigueur.</p>
+<p>Les règles ont été comparées le 31/12/2026 à la LPP telle que la HAS la reproduit en mai 2025. Le texte publié sur Légifrance n’a pas été lu.</p>
 <ul>
 <li>Assurance maladie, <a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf">circulaire CIR-3/2022</a></li>
 <li>Assurance maladie, <a href="https://www.omedit-normandie.fr/media-files/23904/support_nomenclature_perfusions_a_domicile_v3.pdf">fiche « Nomenclature des perfusions à domicile »</a>, août 2019</li>
-<li>LPP, conditions générales de la perfusion à domicile, <a href="http://www.omedit-hdf.arshdf.fr/wp-content/uploads/2019/12/e-lpp_mai_2019_perfusion.pdf">extrait diffusé par l’OMéDIT Hauts-de-France</a>, mai 2019</li>
+<li>LPP, perfusion à domicile, <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf">nomenclature reproduite par la HAS</a>, rapport de mai 2025, p. 45 à 72</li>
 <li>OMéDIT Île-de-France, <a href="https://www.omedit-idf.fr/wp-content/uploads/La-perfusion-a-domicile-et-sa-facturation-Perfadom-nov-25.pdf">fiches « La perfusion à domicile et sa facturation »</a>, novembre 2025</li>
 </ul>
 <h3>Règles appliquées</h3>

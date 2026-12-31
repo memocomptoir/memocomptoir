@@ -29,7 +29,7 @@
 <div class="perfadom">
 <h1 class="avec-logo"><span class="logo bleu"><svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 6h24M48 6v8"/><rect x="26" y="14" width="44" height="50" rx="8"/><path d="M26 40h44M48 64v8M42 72h12v10H42zM48 82v9"/></svg></span>Quel Perfadom facturer ?</h1>
 <p class="intro">Aide à la facturation des perfusions à domicile par gravité et de l’entretien de voie centrale. Renseignez l’ordonnance, l’outil indique les forfaits.</p>
-<p class="maj">Outil mis à jour le 30/12/2026 · Sources vérifiées le 30/12/2026 (sauf le texte de la LPP en vigueur)</p>
+<p class="maj">Outil mis à jour le 31/12/2026 · Sources vérifiées le 31/12/2026 (sauf le texte de la LPP sur Légifrance)</p>
 <div class="beta"><strong>Bêta-test</strong>
 <p>Cet outil est à l’essai. Vérifiez chaque résultat avant de facturer.</p>
 <p class="retours">Une erreur, une remarque ? Écrivez à <a href="mailto:contact@memocomptoir.fr?subject=Perfadom%20b%C3%AAta-test">contact@memocomptoir.fr</a>, sans aucune donnée de patient.</p>
@@ -98,6 +98,8 @@ let corrections = {}; // jour → nombre de perfusions corrigé à la main
 [["L", 1, "lundi"], ["M", 2, "mardi"], ["M", 3, "mercredi"], ["J", 4, "jeudi"], ["V", 5, "vendredi"], ["S", 6, "samedi"], ["D", 0, "dimanche"]].forEach(([l, v, nom]) =>
   $("joursSemaine").insertAdjacentHTML("beforeend", `<label><input type="checkbox" value="${v}" aria-label="${nom}" ${[1, 3, 5].includes(v) ? "checked" : ""}><span>${l}</span></label>`));
 
+const LPP = "https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf";
+const FICHE_AM = "https://www.omedit-normandie.fr/media-files/23904/support_nomenclature_perfusions_a_domicile_v3.pdf";
 const LECTURES = {
   am: { nom: "Lecture Assurance maladie (le payeur)", source: "Circulaire CNAM CIR-3/2022, p. 13 et 15", url: "https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" },
   omedit: { nom: "Lecture OMéDIT Île-de-France", source: "Cas pratique, novembre 2025, p. 12", url: "https://www.omedit-idf.fr/wp-content/uploads/La-perfusion-a-domicile-et-sa-facturation-Perfadom-nov-25.pdf" },
@@ -149,6 +151,8 @@ function rendre() {
     h += Object.entries(LECTURES).map(([l, x]) => `<section class="lecture"><h3>${x.nom}</h3><p class="source">Source : <a href="${x.url}" target="_blank" rel="noopener">${x.source}</a></p>${listeTotal(r.totaux[l])}</section>`).join("");
     h += `<p class="fiche">Lecture retenue : ☐ Assurance maladie &nbsp; ☐ OMéDIT</p>`;
   } else h += listeTotal(r.totaux.am);
+  if (r.alerte28.am || r.alerte28.omedit) h += `<p class="info attention"><b>15 Perfadom 17 ou plus sur 28 jours${r.alerte28.am ? "" : " (lecture OMéDIT)"}.</b> La LPP les réserve à moins de 15 perfusions sur 28 jours (<a href="${LPP}" target="_blank" rel="noopener">texte reproduit par la HAS</a>, p. 56 et 71). L'Assurance maladie admet d'aller au-delà, sans dépasser 6 sur 7 jours (<a href="${FICHE_AM}" target="_blank" rel="noopener">fiche d'août 2019</a>, p. 5). Vérifiez avant de facturer.</p>`;
+  if (r.totaux.am[6]) h += `<p class="info">Si vous installez ensuite une pompe, un diffuseur ou une nutrition parentérale, le Perfadom 6 peut être annulé au profit de cette installation.</p>`;
   if (r.motifsSansP6.length) h += `<p class="info">Pas de Perfadom 6${r.totaux.am[6] ? " au départ" : ""} : ${r.motifsSansP6.join(" ; ")}.</p>`;
   if (autreMode) h += `<p class="info attention">Un autre mode de perfusion est en cours : ce résultat ne vaut que pour la gravité seule. Vérifiez le cumul avec le prestataire.</p>`;
   h += `<div class="actions"><button type="button" class="secondaire" id="imprimer">Imprimer</button></div>`;
@@ -164,9 +168,10 @@ function rendre() {
     vu = p.fin + 1;
   });
   if (jours.length > vu) h += `<div class="pause"><div class="entete">Sans perfusion, rien à facturer</div>${rendreJours(vu, jours.length - 1, jours, debut)}</div>`;
+  h += `<p class="info${r.periodes.some((p, i) => i && p.debut > r.periodes[i - 1].fin + 1) ? " attention" : ""}"><b>Patient hospitalisé pendant la cure ?</b> Jusqu'à 28 jours d'hospitalisation, la semaine en cours est suspendue puis reprend au retour à domicile. L'outil ne calcule pas ce cas.</p>`;
   h += `<button type="button" class="lien" id="prolonger">Ajouter une semaine au calendrier</button> ${revenir}`;
   if ($("voie").value) h += `<p class="info">Voie centrale : un entretien est facturable à partir du ${long(ajouterJours(debut, r.derniere + 7))}, si la voie n'est pas réutilisée d'ici là.</p><button type="button" class="lien" id="versEntretien">Prévoir les entretiens</button>`;
-  h += `<p class="fiche">Sources : circulaire CNAM CIR-3/2022 ; fiche de l'Assurance maladie, août 2019 ; LPP, II.3, extrait de mai 2019 ; OMéDIT Île-de-France, novembre 2025.</p>`;
+  h += `<p class="fiche">Sources : circulaire CNAM CIR-3/2022 ; fiche de l'Assurance maladie, août 2019 ; LPP reproduite par la HAS, mai 2025 ; OMéDIT Île-de-France, novembre 2025.</p>`;
   out.innerHTML = h;
   out.dataset.derniere = ajouterJours(debut, r.derniere);
 }
@@ -249,7 +254,7 @@ function rendreEntretiens() {
     <p class="aide">Remplacez les dates proposées par celles des entretiens réalisés.</p>
     <div class="dates">${ev.map((x, i) => `<div class="entretien"><input type="date" value="${x.date}" data-i="${i}" aria-label="Date de l'entretien ${i + 1}"><button type="button" class="secondaire" data-retirer="${i}">Retirer</button><p class="${x.statut}"><b>${mot[x.statut]}</b> ${x.motif}</p></div>`).join("")}</div>
     <button type="button" class="lien" id="ajouter">Ajouter une date</button>
-    <p class="info">Ne facturez pas l'entretien si la voie a servi à une perfusion dans les 7 jours précédents.</p>`;
+    <p class="info">Ne facturez pas l'entretien si la voie a servi à une perfusion dans les 7 jours précédents. Il ne se cumule avec aucune autre prise en charge d'une perfusion par voie centrale.</p>`;
 }
 $("v-entretien").addEventListener("change", e => {
   if (e.target.id === "derniere") proposer();

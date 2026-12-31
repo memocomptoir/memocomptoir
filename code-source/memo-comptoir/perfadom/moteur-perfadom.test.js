@@ -82,6 +82,17 @@ test("toutes les perfusions sont comptées une seule fois (2 000 calendriers)", 
     c.periodes.forEach((p, i) => { assert.ok(p.perfs > 0); if (i) assert.ok(p.debut > c.periodes[i - 1].fin); });
   }
 });
+test("alerte à partir de 15 Perfadom 17 sur 28 jours, sans changer le calcul", () => {
+  const sem = (joursSemaine, duree = 28) => m.calculerCure({ jours: m.construireCalendrier({ duree, parJour: 1, joursSemaine }) });
+  const non = { am: false, omedit: false }, oui = { am: true, omedit: true };
+  assert.deepEqual(sem([1, 3, 5], 84).alerte28, non);
+  assert.deepEqual(sem([1, 2, 4, 5]).alerte28, oui);
+  assert.deepEqual(sem([1, 2, 4, 5]).totaux.am, { 17: 16 });
+  assert.deepEqual(cure(28, 1).alerte28, non);
+  assert.deepEqual(m.calculerCure({ jours: [...u(4, 2), ...z(3), ...u(4, 2)] }).alerte28, { am: false, omedit: true });
+  const a = ecart => m.calculerCure({ jours: [...u(5), ...z(2), ...u(5), ...z(2), ...u(4), ...z(ecart), 1] }).alerte28.am;
+  assert.equal(a(9), true); assert.equal(a(10), false); // 15e perfusion au 28e jour, puis au 29e
+});
 test("calendrier vide et saisies impossibles", () => {
   assert.deepEqual(m.calculerCure({ jours: [0, 0] }).periodes, []);
   assert.throws(() => m.calculerCure({ jours: [4] })); assert.throws(() => m.construireCalendrier({ duree: 0, parJour: 1 }));

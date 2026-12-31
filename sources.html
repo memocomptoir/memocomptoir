@@ -20,7 +20,7 @@
 <table class="majs">
 <thead><tr><th scope="col">Outil</th><th scope="col">Dernière mise à jour</th><th scope="col">Sources vérifiées</th></tr></thead>
 <tbody>
-<tr><th scope="row">Perfadom</th><td>30/12/2026</td><td>30/12/2026<br>sauf le texte de la LPP en vigueur</td></tr>
+<tr><th scope="row">Perfadom</th><td>31/12/2026</td><td>31/12/2026<br>sauf le texte de la LPP sur Légifrance</td></tr>
 <tr><th scope="row">Plan de prise</th><td colspan="2">En cours de construction</td></tr>
 <tr><th scope="row">Conservation</th><td>30/12/2026</td><td>30/12/2026</td></tr>
 <tr><th scope="row">Benzodiazépines</th><td>31/12/2026</td><td>30/12/2026</td></tr>
@@ -30,11 +30,11 @@
 </table>
 <p>Perfadom, Conservation, Benzodiazépines, Écrasables et Cytochromes sont ouverts en bêta-test. Plan de prise est en cours de construction. Les sources d’un outil en construction sont celles étudiées pour le préparer.</p>
 <h2 id="perfadom">Perfadom</h2>
-<p>Les extraits de la LPP cités datent de mai 2019. Ils n’ont pas encore été comparés au texte en vigueur.</p>
+<p>Les règles ont été comparées le 31/12/2026 à la LPP telle que la HAS la reproduit en mai 2025. Le texte publié sur Légifrance n’a pas été lu.</p>
 <ul>
 <li>Assurance maladie, <a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf">circulaire CIR-3/2022</a></li>
 <li>Assurance maladie, <a href="https://www.omedit-normandie.fr/media-files/23904/support_nomenclature_perfusions_a_domicile_v3.pdf">fiche « Nomenclature des perfusions à domicile »</a>, août 2019</li>
-<li>LPP, conditions générales de la perfusion à domicile, <a href="http://www.omedit-hdf.arshdf.fr/wp-content/uploads/2019/12/e-lpp_mai_2019_perfusion.pdf">extrait diffusé par l’OMéDIT Hauts-de-France</a>, mai 2019</li>
+<li>LPP, perfusion à domicile, <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf">nomenclature reproduite par la HAS</a>, rapport de mai 2025, p. 45 à 72</li>
 <li>OMéDIT Île-de-France, <a href="https://www.omedit-idf.fr/wp-content/uploads/La-perfusion-a-domicile-et-sa-facturation-Perfadom-nov-25.pdf">fiches « La perfusion à domicile et sa facturation »</a>, novembre 2025</li>
 </ul>
 <h3>Règles appliquées</h3>
@@ -42,10 +42,13 @@
 <li>Facturation par périodes de 7 jours, à terme échu, à partir de la première perfusion. Une pause de 7 jours ou plus n'est pas facturée et la période repart le jour de la reprise. <a href="https://www.omedit-normandie.fr/media-files/23904/support_nomenclature_perfusions_a_domicile_v3.pdf" target="_blank" rel="noopener">Fiche de l'Assurance maladie, août 2019, p. 2</a></li>
 <li>Perfadom 6 : seulement si vous vous déplacez au domicile. Au comptoir, seuls les consommables sont facturables. Même fiche, p. 8.</li>
 <li>Perfadom 6 : 6 semaines entre deux cures, et aucun autre mode de perfusion en cours. <a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" target="_blank" rel="noopener">Circulaire CNAM CIR-3/2022</a></li>
+<li>Perfadom 6 : il peut être annulé si le même pharmacien ou prestataire installe ensuite une pompe, un diffuseur ou une nutrition parentérale. <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf" target="_blank" rel="noopener">LPP reproduite par la HAS</a>, p. 52</li>
+<li>Hospitalisation de 28 jours au plus : la semaine en cours est suspendue puis reprend au retour à domicile. L'outil ne calcule pas ce cas. Même texte, p. 48 et 49.</li>
 <li>Consommables, par période de 7 jours : 7 perfusions, Perfadom 18 ; 14, Perfadom 19 ; 15 à 19, Perfadom 19 complété par des Perfadom 17 ; 20 ou 21, Perfadom 20 ; de 1 à 6, un Perfadom 17 par perfusion.</li>
-<li>De 8 à 13 perfusions, les sources divergent et l'outil affiche les deux réponses. Lecture Assurance maladie : pas plus de 6 Perfadom 17 sur 7 jours (<a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" target="_blank" rel="noopener">circulaire CNAM CIR-3/2022</a>, p. 13 et 15) et moins de 7 perfusions par semaine (<a href="http://www.omedit-hdf.arshdf.fr/wp-content/uploads/2019/12/e-lpp_mai_2019_perfusion.pdf" target="_blank" rel="noopener">LPP, II.3, extrait de mai 2019</a>). La combinaison d'un Perfadom 18 et de Perfadom 17 en est déduite : les textes n'en donnent pas d'exemple chiffré.</li>
+<li>De 8 à 13 perfusions, les sources divergent et l'outil affiche les deux réponses. Lecture Assurance maladie : pas plus de 6 Perfadom 17 sur 7 jours (<a href="https://circulaires.ameli.fr/sites/default/files/directives/cir/2022/CIR-3-2022.pdf" target="_blank" rel="noopener">circulaire CNAM CIR-3/2022</a>, p. 13 et 15) et moins de 7 perfusions par semaine (<a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf" target="_blank" rel="noopener">LPP reproduite par la HAS</a>, mai 2025, p. 56), avec un cumul possible la même semaine (p. 57). La combinaison d'un Perfadom 18 et de Perfadom 17 en est déduite : les textes n'en donnent pas d'exemple chiffré.</li>
+<li>15 Perfadom 17 ou plus sur 28 jours : l'outil affiche une alerte sans changer le calcul. La LPP les réserve à moins de 15 perfusions sur 28 jours (<a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf" target="_blank" rel="noopener">texte reproduit par la HAS</a>, p. 56 et 71). L'Assurance maladie admet le dépassement, sans aller au-delà de 6 sur 7 jours (<a href="https://www.omedit-normandie.fr/media-files/23904/support_nomenclature_perfusions_a_domicile_v3.pdf" target="_blank" rel="noopener">fiche d'août 2019</a>, p. 5).</li>
 <li>Lecture OMéDIT : l'outil étend le <a href="https://www.omedit-idf.fr/wp-content/uploads/La-perfusion-a-domicile-et-sa-facturation-Perfadom-nov-25.pdf" target="_blank" rel="noopener">cas pratique de l'OMéDIT Île-de-France</a>, novembre 2025, p. 12 (12 perfusions sur 6 jours, 12 Perfadom 17).</li>
-<li>Entretien : voie non utilisée depuis 7 jours, puis un entretien et 3 renouvellements au maximum dans les 28 jours suivant le débranchement, espacés d'au moins 7 jours. <a href="http://www.omedit-hdf.arshdf.fr/wp-content/uploads/2019/12/e-lpp_mai_2019_perfusion.pdf" target="_blank" rel="noopener">LPP, II.3.3, extrait de mai 2019</a></li>
+<li>Entretien : voie non utilisée depuis 7 jours, puis un entretien et 3 renouvellements au maximum dans les 28 jours suivant le débranchement, espacés d'au moins 7 jours, sans autre prise en charge d'une perfusion par voie centrale. <a href="https://www.has-sante.fr/upload/docs/application/pdf/2025-06/dm-eval346_perfusion_a_domicile_rapport_2025-06-10_16-36-59_429.pdf" target="_blank" rel="noopener">LPP reproduite par la HAS</a>, II.3.3, p. 66</li>
 <li>Le glucose 5 % prescrit seul n'ouvre droit à aucun forfait. Circulaire CNAM CIR-3/2022.</li>
 </ul>
 <h2 id="plan-de-prise">Plan de prise</h2>

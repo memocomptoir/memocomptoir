@@ -75,7 +75,7 @@ cd code-source/memo-comptoir/perfadom
 node --test moteur-perfadom.test.js
 ```
 
-À reprendre : comparer les règles au texte de la LPP en vigueur (l'extrait utilisé date de mai 2019), et faire confirmer par l'Assurance maladie la combinaison Perfadom 18 + Perfadom 17.
+À reprendre : comparer les règles au texte de la LPP publié sur Légifrance (la version utilisée est celle reproduite par la HAS en mai 2025). La combinaison Perfadom 18 + Perfadom 17 est déduite des textes, sans confirmation de l'Assurance maladie.
 
 **Benzodiazépines.** Les notes sont dans `notes-etoiles.csv`. Changer la date `MAJ` dans `construire.py`, puis lancer `python3 construire.py --fiches`, qui relit les RCP.
 

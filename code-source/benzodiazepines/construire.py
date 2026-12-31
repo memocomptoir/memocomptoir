@@ -5,7 +5,7 @@ Les notes viennent de notes-etoiles.csv, jamais d'ailleurs. Rien n'est écrit da
 import base64, csv, html, json, re, sys, unicodedata, urllib.request
 from pathlib import Path
 I = Path(__file__).resolve().parent
-BD = I.parent / "memo-comptoir/conservation/sources"      # lecture seule
+BD = I.parent / "memo-comptoir/conservation-rcp/sources"      # lecture seule
 SITE = I.parent / "memo-comptoir/site"                     # lecture seule
 MAJ, BDPM_ATTENDUE = "30/12/2026", None
 # clé du CSV : (nom affiché, substance BDPM, CIS du RCP de référence, dose hors affiche, remarque)
@@ -72,7 +72,7 @@ for m in out: print(m["n"], m["v"], len(m["p"]), "|", sorted({re.split(r" \d|,",
 import sys as _s; _s.path.insert(0, str(I.parent / "memo-comptoir"))
 from sources_outils import section, panneau
 t = lambda p: p.read_text(encoding="utf-8")
-css = re.sub(r"url\((polices/[^)]+)\)", lambda m: "url(data:font/woff2;base64," + base64.b64encode((SITE / m[1]).read_bytes()).decode() + ")", t(SITE / "style.css")) + t(I / "benzodiazepines.css") + t(I / "benzodiazepines-calcul.css")
+css = re.sub(r"url\((polices/[^)]+)\)", lambda m: "url(data:font/woff2;base64," + base64.b64encode((SITE / m[1]).read_bytes()).decode() + ")", t(SITE / "style.css")) + t(I / "benzodiazepines.css")
 marque = re.search(r'<a class="marque"[^>]*>(.*?)</a>', t(SITE / "index.html"), re.S)[1]
 js = lambda f: "<script>" + t(I / f).replace("</script", "<\\/script") + "</script>"
 corps = t(I / "corps.html").replace("<!--dates-->", f'<p class="maj">Outil mis à jour le {MAJ} · Sources vérifiées le {MAJ}</p>' + t(I / "beta.html"))
@@ -80,4 +80,4 @@ corps = t(I / "corps.html").replace("<!--dates-->", f'<p class="maj">Outil mis �
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Benzodiazépines (test) | Mémo Comptoir</title><style>{css}</style></head>
 <body><header><span class="marque">{marque}</span></header><main>{corps}</main>
-{js("donnees-benzodiazepines.js")}{js("benzodiazepines.js")}{js("benzodiazepines-calcul.js")}</body></html>""", section("benzodiazepines", bdpm=D["bdpm"]), "benzodiazepines"), encoding="utf-8")
+{js("donnees-benzodiazepines.js")}{js("benzodiazepines.js")}</body></html>""", section("benzodiazepines", bdpm=D["bdpm"]), "benzodiazepines"), encoding="utf-8")

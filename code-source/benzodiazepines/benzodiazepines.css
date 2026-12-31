@@ -12,6 +12,8 @@
 .feuille .ligne{display:inline-block;width:60%;height:1.3em;border-bottom:1.5px solid #000;vertical-align:bottom}
 .bz .choisir{margin:0 0 4px}
 .bz label{display:block;margin-bottom:6px;font-weight:700}
+.bz .principes{max-width:46em;margin:18px 0;padding:14px 18px;border:3px solid var(--fonce);border-radius:20px}
+.bz .principes h3{margin:0 0 6px}.bz .principes p{margin:0;font-size:.84rem}
 .bz .aide{margin:8px 0 0;color:var(--gris);font-size:.84rem}
 .bz :is(button,input,select,h2,summary):focus-visible{outline:4px solid #111;outline-offset:3px}
 .bz .puces{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;max-width:none;margin:10px 0 0;padding:0;list-style:none}
@@ -43,7 +45,7 @@
 .bz select{width:100%;max-width:26em;min-height:56px;padding:0 12px;border:3px solid var(--fonce);border-radius:14px;background:#fff;color:#111;font:700 1rem Atkinson,Verdana,sans-serif}
 .bz summary{min-height:44px;padding:8px 0;font-weight:700;cursor:pointer}
 .bz .sources{margin-top:36px;padding-top:14px;border-top:2px solid #111;font-size:.84rem}
-.bz .sources ul,.bz .sources p{max-width:46em}
+@media print{.bz .sources ul,.bz .sources p{max-width:46em}}
 .bz .actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 
 /* Fiche patient A4, mêmes règles à l’écran et à l’impression */

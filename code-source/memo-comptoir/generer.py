@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sources_outils import section  # détail des sources, une section par outil
 
 LIGNE = "--ligne" in sys.argv
-RETENUS = {"conservation.html"}  # codés, mais pas encore autorisés en ligne par le responsable du site
+RETENUS = set()  # outils codés, à garder « en cours de construction » dans la version en ligne
 SITE = Path(__file__).parent / ("publication" if LIGNE else "site")
 if LIGNE:
     shutil.rmtree(SITE, ignore_errors=True)
@@ -60,9 +60,9 @@ OUTILS = [
      "Cet outil servira à voir par quels cytochromes passe un médicament, et lesquels il inhibe ou induit."),
 ]
 # Outils annoncés « Bientôt » : bouton sur l'accueil et page « En cours de construction ».
-ATTENTE = {"plan-de-prise.html", "ecrasables.html", "cytochromes.html"} | (RETENUS if LIGNE else set())
+ATTENTE = {"plan-de-prise.html"} | (RETENUS if LIGNE else set())
 
-BETA = {"perfadom.html", "conservation.html", "benzodiazepines.html"} - ATTENTE  # outils en ligne, encore en bêta-test
+BETA = {"perfadom.html", "conservation.html", "benzodiazepines.html", "cytochromes.html", "ecrasables.html"} - ATTENTE  # outils en ligne, encore en bêta-test
 
 # Dates affichées sous le titre de chaque outil en ligne et dans « Sources et mises à jour ».
 # À changer à la main : outil = dernière modification publiée ; sources = dernière relecture des documents.
@@ -70,6 +70,8 @@ DATES = {
     "perfadom.html": {"outil": "30/12/2026", "sources": "30/12/2026", "reserve": "sauf le texte de la LPP en vigueur"},
     "conservation.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
     "benzodiazepines.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
+    "cytochromes.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
+    "ecrasables.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
 }
 def liste(noms):
     return noms[0] if len(noms) == 1 else ", ".join(noms[:-1]) + " et " + noms[-1]
@@ -134,7 +136,24 @@ INFOS = [
     ("a-propos.html", "À propos et contact"),
 ]
 
+# ─── Fenêtre d'entrée ───
+# Sur l'accueil et sur chaque outil (les raccourcis du téléphone ouvrent l'outil directement).
+# Les pages d'information restent libres. Code et style dans entree/.
+FENETRE = """<dialog class="entree" id="entree" aria-labelledby="entree-titre">
+  <h2 id="entree-titre" tabindex="-1" autofocus>Site réservé aux professionnels de santé</h2>
+  <p>Ces outils sont destinés aux professionnels de santé (pharmaciens, préparateurs en officine, médecins, infirmiers) et aux étudiants. Ils ne remplacent pas un conseil médical ou pharmaceutique.</p>
+  <button type="button" id="entree-oui">Je confirme être professionnel de santé ou étudiant</button>
+  <a href="patient.html">Je suis un patient</a>
+</dialog>
+<script src="entree.js"></script>
+"""
+for f in ("entree.js", "entree.css"):
+    shutil.copyfile(Path(__file__).parent / "entree" / f, SITE / f)
+
 def page(fichier, titre, corps, description, base="", tete=""):
+    garde = fichier == "index.html" or fichier in {o[0] for o in OUTILS}
+    if garde:
+        tete = '\n<link rel="stylesheet" href="entree.css">' + tete
     nav = "\n    ".join(
         f'<a href="{base}{f}"{" aria-current=page" if f == fichier else ""}>{n}</a>' for f, n in INFOS)
     (SITE / fichier).write_text(f"""<!DOCTYPE html>
@@ -148,7 +167,7 @@ def page(fichier, titre, corps, description, base="", tete=""):
 {raccourci(fichier, base)}<link rel="stylesheet" href="{base}style.css">{tete}
 </head>
 <body>
-<header><a class="marque" href="{base or ''}index.html">{LOGO}Mémo Comptoir</a></header>
+{FENETRE if garde else ""}<header><a class="marque" href="{base or ''}index.html">{LOGO}Mémo Comptoir</a></header>
 <main>
 {corps.strip()}
 </main>
@@ -243,41 +262,40 @@ def perfadom():
 REGLES_PERFADOM = perfadom()
 
 # ─── Conservation ───
-# conservation/ contient la page, le code et les données (construire.py les refait depuis les PDF des HUG).
+# conservation-rcp/r/ : page, code et texte des sources. conservation-rcp/out/ : données, refaites par
+# construire.py (tableaux des HUG) et extraire_rcp.py (RCP, rubriques 6.3 et 6.4).
 def conservation():
-    src = Path(__file__).parent / "conservation"
-    brut = (src / "out/donnees-conservation.js").read_text(encoding="utf-8")
-    d = json.loads(brut[brut.index("{"):brut.rindex("}") + 1])
+    src = Path(__file__).parent / "conservation-rcp"
+    def donnees(f):
+        t = (src / "out" / f).read_text(encoding="utf-8")
+        shutil.copyfile(src / "out" / f, SITE / f)
+        return json.loads(t[t.index("{"):t.rindex("}") + 1])
+    d, r = donnees("donnees-conservation.js"), donnees("donnees-rcp.js")
     assert d["controle"] == DATES["conservation.html"]["sources"], "Conservation : date de vérification différente dans DATES et dans les données"
-    corps = (src / "corps.html").read_text(encoding="utf-8")
+    lire = lambda f: (src / "r" / f).read_text(encoding="utf-8")
+    corps = lire("corps.html")
     assert corps.count("<!--dates-->") == 1
-    corps = corps.replace("<!--dates-->", dates("conservation.html") + """
-<div class="beta"><strong>Bêta-test</strong>
-<p>Cet outil est à l’essai. Vérifiez chaque délai dans la source avant de décider.</p>
-<p class="retours">Une erreur, une remarque ? Écrivez à <a href="mailto:contact@memocomptoir.fr?subject=Conservation%20b%C3%AAta-test">contact@memocomptoir.fr</a>, sans aucune donnée de patient.</p>
-<details><summary>Limites connues</summary>
-<p>Les tableaux sont suisses. Le rapprochement avec les produits français est fait par nom, molécule, dosage et forme. La mention « À vérifier » signale un doute.</p>
-<p>Beaucoup de produits français n’y figurent pas : l’outil affiche alors « non renseigné ».</p></details></div>""")
+    corps = corps.replace("<!--dates-->", dates("conservation.html") + "\n" + lire("entete.html").strip())
     for f in ("conservation.js", "conservation.css"):
-        shutil.copyfile(src / f, SITE / f)
-    shutil.copyfile(src / "out/donnees-conservation.js", SITE / "donnees-conservation.js")
+        shutil.copyfile(src / "r" / f, SITE / f)
+    # donnees-rcp.js est chargé ensuite par conservation.js : la recherche s'ouvre sans l'attendre
     page("conservation.html", "Conservation (bêta-test) | Mémo Comptoir",
          corps + '<script src="donnees-conservation.js"></script>\n<script src="conservation.js"></script>',
-         "Conservation d’un médicament sorti du frigo ou après ouverture, d’après les tableaux des Hôpitaux universitaires de Genève. Outil en bêta-test.",
+         "Conservation d’un médicament sorti du frigo ou après ouverture, d’après les tableaux des Hôpitaux universitaires de Genève et les RCP français. Outil en bêta-test.",
          tete='\n<link rel="stylesheet" href="conservation.css">\n<meta name="robots" content="noindex">')
     hug = "https://www.hug.ch/pharmacie/recommandations/document/"
-    docs = [("f", "frigo_contenu", "Que faire des médicaments en cas de rupture de la chaîne du froid ?"),
-            ("l", "conservation_liquides_oraux", "Conservation des liquides oraux après ouverture"),
-            ("t", "conservation_formes_topiques", "Conservation des formes topiques"),
-            ("p", "poudres_apres_ouverture", "Conservation des poudres après ouverture")]
-    return "<ul>\n" + "\n".join(
-        f'<li>Hôpitaux universitaires de Genève, <a href="{hug}{f}">« {t} »</a>, {d["dates"][k]}</li>' for k, f, t in docs) + (
-        f'\n<li><a href="https://base-donnees-publique.medicaments.gouv.fr/telechargement">Base de données publique des médicaments</a> (noms français), mise à jour du {d["bdpm"]}</li>\n</ul>')
+    docs = [("f", "frigo_contenu", "Que faire des médicaments en cas de rupture de la chaîne du froid ?", "révisé"),
+            ("l", "conservation_liquides_oraux", "Conservation des liquides oraux après ouverture", "révisé"),
+            ("t", "conservation_formes_topiques", "Conservation des formes topiques", "révisé"),
+            ("p", "poudres_apres_ouverture", "Conservation des poudres après ouverture", "créé")]
+    lus = [x for x in r["r"].values() if x.get("v")]
+    nb = lambda n: f"{n:,}".replace(",", "\u202f")
+    return lire("sources-conservation.html").format(
+        hug="\n".join(f'<li><a href="{hug}{f}">{t}</a>, {e} le {d["dates"][k]}</li>' for k, f, t, e in docs),
+        bdpm_n=nb(sum("u" not in x for x in lus)), ema_n=nb(sum("u" in x for x in lus)),
+        lu=r["lu"], bdpm=d["bdpm"], controle=d["controle"])
 
-if "conservation.html" in ATTENTE:
-    SOURCES_CONSERVATION = '<ul><li>Hôpitaux universitaires de Genève, <a href="https://www.hug.ch/pharmacie/recommandations/document/frigo_contenu">recommandations de la pharmacie</a></li></ul>'
-else:
-    SOURCES_CONSERVATION = conservation()
+SOURCES_CONSERVATION = conservation()
 
 # ─── Benzodiazépines ───
 # ../benzodiazepines/ contient la page, le code et les données (construire.py les refait).
@@ -289,15 +307,55 @@ def benzodiazepines():
     corps = (src / "corps.html").read_text(encoding="utf-8")
     assert corps.count("<!--dates-->") == 1
     corps = corps.replace("<!--dates-->", dates("benzodiazepines.html") + "\n" + (src / "beta.html").read_text(encoding="utf-8"))
-    for f in ("benzodiazepines.js", "benzodiazepines.css", "donnees-benzodiazepines.js", "benzodiazepines-calcul.js", "benzodiazepines-calcul.css"):
+    for f in ("benzodiazepines.js", "benzodiazepines.css", "donnees-benzodiazepines.js"):
         shutil.copyfile(src / f, SITE / f)
     page("benzodiazepines.html", "Benzodiazépines (bêta-test) | Mémo Comptoir",
-         corps + '<script src="donnees-benzodiazepines.js"></script>\n<script src="benzodiazepines.js"></script>\n<script src="benzodiazepines-calcul.js"></script>',
+         corps + '<script src="donnees-benzodiazepines.js"></script>\n<script src="benzodiazepines.js"></script>',
          "Effets des benzodiazépines en étoile et fiche patient pour un arrêt progressif. Outil en bêta-test.",
-         tete='\n<link rel="stylesheet" href="benzodiazepines.css">\n<link rel="stylesheet" href="benzodiazepines-calcul.css">\n<meta name="robots" content="noindex">')
+         tete='\n<link rel="stylesheet" href="benzodiazepines.css">\n<meta name="robots" content="noindex">')
     return d["bdpm"]
 
 BDPM_BENZO = benzodiazepines()
+
+# ─── Cytochromes ───
+# ../cytochromes/ contient la page, le code et les données (construire.py les refait depuis la carte des HUG).
+def cytochromes():
+    src = Path(__file__).resolve().parent.parent / "cytochromes"
+    brut = (src / "donnees-cytochromes.js").read_text(encoding="utf-8")
+    d = json.loads(brut[brut.index("{"):brut.rindex("}") + 1])
+    assert d["controle"] == DATES["cytochromes.html"]["sources"], "Cytochromes : date de vérification différente dans DATES et dans les données"
+    corps = (src / "corps.html").read_text(encoding="utf-8")
+    assert corps.count("<!--dates-->") == 1
+    corps = corps.replace("<!--dates-->", dates("cytochromes.html") + "\n" + (src / "beta.html").read_text(encoding="utf-8"))
+    for f in ("cytochromes.js", "cytochromes.css", "donnees-cytochromes.js"):
+        shutil.copyfile(src / f, SITE / f)
+    page("cytochromes.html", "Cytochromes (bêta-test) | Mémo Comptoir",
+         corps + '<script src="donnees-cytochromes.js"></script>\n<script src="cytochromes.js"></script>',
+         "Substrats, inhibiteurs et inducteurs des cytochromes et de la Pgp, d’après la carte des Hôpitaux universitaires de Genève. Outil en bêta-test.",
+         tete='\n<link rel="stylesheet" href="cytochromes.css">\n<meta name="robots" content="noindex">')
+    return section("cytochromes", controle=d["controle"], bdpm=d["bdpm"])
+
+SOURCES_CYTOCHROMES = cytochromes()
+
+# ─── Écrasables ───
+# ../ecrasables/ contient la page, le code et les données (construire.py les refait depuis la liste de l'OMéDIT Normandie).
+def ecrasables():
+    src = Path(__file__).resolve().parent.parent / "ecrasables"
+    brut = (src / "donnees-ecrasables.js").read_text(encoding="utf-8")
+    v = json.loads(brut[brut.index("{"):brut.rindex("}") + 1])["v"]
+    assert v["lu"] == DATES["ecrasables.html"]["sources"], "Écrasables : date de vérification différente dans DATES et dans les données"
+    corps = (src / "corps.html").read_text(encoding="utf-8")
+    assert corps.count("<!--dates-->") == 1
+    corps = corps.replace("<!--dates-->", dates("ecrasables.html") + "\n" + (src / "beta.html").read_text(encoding="utf-8"))
+    for f in ("ecrasables.js", "ecrasables.css", "donnees-ecrasables.js"):
+        shutil.copyfile(src / f, SITE / f)
+    page("ecrasables.html", "Écrasables (bêta-test) | Mémo Comptoir",
+         corps + '<script src="donnees-ecrasables.js"></script>\n<script src="ecrasables.js"></script>',
+         "Comprimés à écraser et gélules à ouvrir ou non, d’après la liste de l’OMéDIT Normandie et de la SFPC. Outil en bêta-test.",
+         tete='\n<link rel="stylesheet" href="ecrasables.css">\n<meta name="robots" content="noindex">')
+    return section("ecrasables", omedit=v["omedit"], bdpm=v["bdpm"])
+
+SOURCES_ECRASABLES = ecrasables()
 
 tableau = "\n".join(ligne_dates(f, n) for f, n, *_ in OUTILS)
 page("sources.html", "Sources et mises à jour | Mémo Comptoir", f"""
@@ -324,9 +382,10 @@ page("sources.html", "Sources et mises à jour | Mémo Comptoir", f"""
 <li><a href="https://base-donnees-publique.medicaments.gouv.fr/telechargement">Base de données publique des médicaments</a></li>
 <li>OMéDIT Normandie, <a href="https://www.omedit-normandie.fr/boite-a-outils/bon-usage/liste-des-medicaments-ecrasables/liste-des-medicaments-ecrasables,3184,3511.html">liste des médicaments écrasables</a></li>
 </ul>
-<h2 id="conservation">Conservation</h2>
 {SOURCES_CONSERVATION}
 {section("benzodiazepines", bdpm=BDPM_BENZO)}
+{SOURCES_CYTOCHROMES}
+{SOURCES_ECRASABLES}
 <p>La version des sources d’un outil en construction sera indiquée ici à son ouverture.</p>
 """, "Sources étudiées pour les outils de Mémo Comptoir.")
 
@@ -336,12 +395,18 @@ page("avertissements.html", "Avertissements | Mémo Comptoir", """
 <ul>
 <li>Il n’est pas exhaustif et peut contenir des erreurs.</li>
 <li>Il ne remplace pas le jugement du professionnel de santé.</li>
-<li>Il ne détecte pas les interactions médicamenteuses.</li>
-<li>Seule la fiche patient de Benzodiazépines propose des doses, par calcul, pour une réduction progressive. Elles sont modifiables et à valider par le prescripteur. L’outil ne vérifie ni la dose maximale ni l’état du patient.</li>
+<li>Il ne calcule pas de dose et ne détecte pas les interactions médicamenteuses.</li>
 <li>En cas de doute, la source d’origine fait foi.</li>
 </ul>
 <p>Si vous êtes un patient, demandez conseil à votre pharmacien ou à votre médecin.</p>
 """, "Limites d’utilisation de Mémo Comptoir.")
+
+page("patient.html", "Vous êtes un patient | Mémo Comptoir", """
+<h1>Ce site n’est pas conçu pour vous</h1>
+<p>Demandez conseil à votre pharmacien ou à votre médecin.</p>
+<p><strong>Ne modifiez pas et n’arrêtez pas un traitement sans leur avis.</strong></p>
+""", "Mémo Comptoir est destiné aux professionnels de santé et aux étudiants.",
+     tete='\n<meta name="robots" content="noindex">')
 
 page("mentions-legales.html", "Mentions légales et confidentialité | Mémo Comptoir", """
 <h1>Mentions légales et confidentialité</h1>
@@ -354,6 +419,7 @@ page("mentions-legales.html", "Mentions légales et confidentialité | Mémo Com
 <li>Le site ne demande aucun compte.</li>
 <li>Ce que vous saisissez dans un outil reste dans votre navigateur : rien n’est enregistré ni envoyé.</li>
 <li>Il ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</li>
+<li>Votre réponse à la fenêtre d’entrée (« Je confirme être professionnel de santé ou étudiant ») est gardée dans votre navigateur jusqu’à la fermeture de l’onglet, pour ne pas la redemander à chaque page. Elle n’est jamais envoyée.</li>
 <li>Il ne charge aucun contenu depuis un autre site.</li>
 <li>L’hébergeur, GitHub, enregistre et conserve l’adresse IP des visiteurs pour des raisons de sécurité (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">source</a>, en anglais). GitHub est une société américaine : voir sa <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">politique de confidentialité</a>.</li>
 </ul>

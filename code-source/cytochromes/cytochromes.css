@@ -1,0 +1,64 @@
+/* Outil Cytochromes */
+.cyto{--fond:#e9e2f7;--fonce:#53308f}
+.version{margin:0;padding:8px 20px;max-width:none;background:#111;color:#fff;font-size:.8125rem;text-align:center}
+.cyto h1{margin-bottom:16px}
+.cyto [hidden]{display:none}
+.cyto button{font-family:Atkinson,Verdana,sans-serif;color:#111;cursor:pointer}
+.cyto .choix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 20px;padding:0;border:0;min-width:0}
+.cyto .choix legend{margin-bottom:10px;padding:0;font-weight:700}
+.cyto .choix button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:124px;padding:12px 6px;background:#fff;border:4px solid var(--fonce);border-radius:24px;font-size:1rem;font-weight:700}
+.cyto .choix svg{width:52px;height:52px;color:var(--fonce)}
+.cyto .recherche button[aria-pressed=true],.cyto .recherche button[aria-pressed=true] svg{background:var(--fonce);color:#fff}
+.cyto button:focus-visible,.cyto input:focus-visible,.cyto h2:focus-visible{outline:4px solid #111;outline-offset:3px}
+.cyto label{display:block;margin-bottom:6px;font-weight:700}
+.cyto input{width:100%;min-height:64px;padding:10px 18px;border:4px solid #111;border-radius:18px;background:#fff;color:#111;font:1.08rem/1.3 Atkinson,Verdana,sans-serif}
+.cyto .aide{margin:8px 0 0;color:var(--gris);font-size:.84rem}
+.cyto .pied{margin-top:32px}
+.cyto .voies{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:16px}
+.cyto .voies button{min-height:56px;padding:6px;background:#fff;border:3px solid var(--fonce);border-radius:14px;font-size:.96rem;font-weight:700}
+.cyto .roles{grid-template-columns:repeat(3,1fr)}
+.cyto .roles button{font-size:.84rem}
+.cyto .compte{margin:24px 0 10px;font-weight:700}
+.cyto .liste{max-width:none;margin:0;padding:0;list-style:none}
+.cyto .liste li{margin:0 0 10px}
+.cyto .liste button{display:block;width:100%;padding:14px 18px;background:#fff;border:3px solid #111;border-radius:18px;font-size:.88rem;line-height:1.4;text-align:left}
+.cyto .liste button:hover{background:var(--fond)}
+.cyto .liste strong{display:block;font-size:1.04rem;line-height:1.25;overflow-wrap:anywhere}
+.cyto .liste .vide{border-style:dashed;border-color:#6a6a6a}
+.cyto .serre{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.cyto .serre li{margin:0}
+.cyto .serre button{height:100%;min-height:48px;padding:8px 14px;border-width:2px;border-radius:12px}
+.cyto .serre small{display:block;font-size:.8125rem}
+.cyto h2{margin:24px 0 4px;font-size:clamp(1.28rem,3.6vw,1.68rem);overflow-wrap:anywhere}
+.cyto h3{margin:28px 0 10px;font-size:1.04rem;line-height:1.3}
+.cyto h2::first-letter,.cyto h3::first-letter,.cyto .liste strong::first-letter{text-transform:uppercase}
+.cyto .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0}
+.cyto .case{padding:14px 18px;background:var(--fond);border:4px solid var(--fonce);border-radius:22px}
+.cyto .case h4{margin:0 0 6px;font-size:1rem}
+.cyto .case dl{margin:0}.cyto .case dt{font-size:.84rem}
+.cyto .case dd{margin:0 0 8px;font-size:1.16rem;font-weight:700;line-height:1.3}
+.cyto .case dd small{font-size:.8125rem;font-weight:400}
+.cyto .case.nr{background:#fff;border:3px dashed #6a6a6a}
+.cyto .case.nr p{margin:0}
+.cyto .liste+.avis{margin-top:20px}
+.cyto .avis{padding:10px 16px;border-left:8px solid #111;background:#f1f1f1;border-radius:0 14px 14px 0}
+.cyto .source{margin-top:24px;padding-top:12px;border-top:2px solid #111;font-size:.84rem}
+.cyto .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cyto .actions button{min-height:52px;padding:10px 22px;border:3px solid #111;border-radius:14px;background:#fff;font-size:.88rem;font-weight:700}
+.cyto .actions .noir{background:#111;color:#fff}
+@media print{
+  .version,.cyto .recherche,.cyto .actions{display:none}
+  .cyto{font-size:11pt;line-height:1.35}
+  .cyto h1{font-size:13pt;margin:0 0 2mm}.cyto h2{font-size:20pt;margin:2mm 0}.cyto h3{font-size:13pt;margin:4mm 0 2mm;break-after:avoid}
+  .cyto .cases{grid-template-columns:repeat(3,1fr);gap:4mm}
+  .cyto .case{background:none;border:2px solid #000;padding:3mm;break-inside:avoid}.cyto .case.nr{border:1px dashed #000}
+  .cyto .case dd{font-size:13pt}
+  .cyto .avis{background:none;border-left-width:4px;padding:1mm 4mm}
+  .cyto .serre{grid-template-columns:repeat(4,1fr);gap:1mm 4mm}
+  .cyto .serre button{border:0;padding:0;min-height:0;font-size:10.5pt;line-height:1.25}.cyto .serre strong{font-size:10.5pt}.cyto .serre small{font-size:9pt}
+  .cyto .source,.cyto .pied{font-size:9.5pt;margin-top:3mm}
+}
+.cyto .beta{margin:0 0 20px;padding:14px 16px;border:3px solid var(--fonce);border-radius:14px}
+.cyto .beta strong{display:block;font-size:.96rem}
+.cyto .beta p{margin:0 0 8px}
+@media print{.cyto .beta{border-width:1px;padding:1mm 3mm;margin:0 0 2mm}.cyto .beta p{margin:0}.cyto .beta .retours{display:none}}

@@ -1,0 +1,12 @@
+/* Fenêtre d'entrée : le fond blanc opaque cache la page tant que rien n'est confirmé */
+html:has(.entree[open]){overflow:hidden}
+.entree{width:min(30rem,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:26px 24px;border:3px solid #111;border-radius:20px;background:#fff;color:#111}
+.entree::backdrop{background:#fff}
+.entree h2{margin:0 0 12px;font-size:1.4rem;outline:none}
+.entree p{margin:0 0 18px;font-size:1rem}
+.entree button,.entree a{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:10px 16px;border:3px solid #111;border-radius:14px;font:700 1rem/1.3 Atkinson,Verdana,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.entree button{margin-bottom:12px;background:#111;color:#fff}
+.entree button:hover{background:#3a3a3a}
+.entree a{background:#fff;color:#111}
+.entree a:hover{background:#eee}
+.entree button:focus-visible{outline:4px solid #111;outline-offset:4px}

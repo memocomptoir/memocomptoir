@@ -69,7 +69,7 @@ BETA = {"perfadom.html", "conservation.html", "benzodiazepines.html", "cytochrom
 DATES = {
     "perfadom.html": {"outil": "30/12/2026", "sources": "30/12/2026", "reserve": "sauf le texte de la LPP en vigueur"},
     "conservation.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
-    "benzodiazepines.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
+    "benzodiazepines.html": {"outil": "31/12/2026", "sources": "30/12/2026"},
     "cytochromes.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
     "ecrasables.html": {"outil": "30/12/2026", "sources": "30/12/2026"},
 }
@@ -192,14 +192,14 @@ boutons = "\n".join(
     for f, n, c, p, s, _ in sorted(OUTILS, key=lambda o: o[0] in ATTENTE))  # outils ouverts d'abord
 page("index.html", "Mémo Comptoir : outils gratuits pour l’officine", f"""
 <h1>Des outils gratuits pour l’équipe officinale</h1>
-<p class="intro">Des réponses en quelques secondes, au comptoir, tirées de sources fiables mais longues à lire. Pour les pharmaciens, les préparateurs en officine et les étudiants.</p>
+<p class="intro">Des réponses en quelques secondes, au comptoir, tirées de sources fiables mais longues à lire. Pour les professionnels de santé (pharmaciens, préparateurs en officine, médecins, infirmiers) et les étudiants.</p>
 <p class="intro">Sans compte et sans publicité. Rien de ce que vous saisissez n’est enregistré ni envoyé.</p>
 <ul class="outils">
 {boutons}
 </ul>
 <p>{etat()}</p>
 <p><a class="retour" href="raccourcis.html">Mettre un outil sur l’écran de mon téléphone</a></p>
-""", "Outils gratuits pour les pharmaciens, les préparateurs en officine et les étudiants. Site en cours de construction.")
+""", "Outils gratuits pour les professionnels de santé (pharmaciens, préparateurs en officine, médecins, infirmiers) et les étudiants. Site en cours de construction.")
 
 for f, n, c, p, _, but in OUTILS:
     if f in ATTENTE:
@@ -398,7 +398,7 @@ page("sources.html", "Sources et mises à jour | Mémo Comptoir", f"""
 
 page("avertissements.html", "Avertissements | Mémo Comptoir", """
 <h1>Avertissements</h1>
-<p>Mémo Comptoir est un site d’aide gratuit, destiné aux pharmaciens, aux préparateurs en officine et aux étudiants.</p>
+<p>Mémo Comptoir est un site d’aide gratuit, destiné aux professionnels de santé (pharmaciens, préparateurs en officine, médecins, infirmiers) et aux étudiants.</p>
 <ul>
 <li>Il n’est pas exhaustif et peut contenir des erreurs.</li>
 <li>Il ne remplace pas le jugement du professionnel de santé.</li>

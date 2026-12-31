@@ -7,7 +7,7 @@ from pathlib import Path
 I = Path(__file__).resolve().parent
 BD = I.parent / "memo-comptoir/conservation-rcp/sources"      # lecture seule
 SITE = I.parent / "memo-comptoir/site"                     # lecture seule
-MAJ, BDPM_ATTENDUE = "30/12/2026", None
+MAJ, BDPM_ATTENDUE = "31/12/2026", None
 # clé du CSV : (nom affiché, substance BDPM, CIS du RCP de référence, dose hors affiche, remarque)
 MOL = {
  "alprazolam": ("Alprazolam", "ALPRAZOLAM", "60647049", "", ""),

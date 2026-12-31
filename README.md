@@ -1,6 +1,6 @@
 # Mémo Comptoir
 
-Outils web gratuits pour les pharmaciens, les préparateurs en officine et les étudiants : <https://memocomptoir.app>
+Outils web gratuits pour les professionnels de santé (pharmaciens, préparateurs en officine, médecins, infirmiers) et les étudiants : <https://memocomptoir.app>
 
 Ce dépôt contient le site publié (à la racine) et de quoi le refaire (dossier `code-source/`). Vous pouvez reprendre le projet : ce document explique comment.
 
